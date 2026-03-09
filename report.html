@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="সাইবারশিল্ড - সাইবার ঘটনা রিপোর্ট করুন এবং বিশেষজ্ঞের সাহায্য নিন।"/>
+  <title>ঘটনা রিপোর্ট – CyberShield</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{--primary:#00d4ff;--primary-dark:#0099bb;--accent:#ff6b35;--accent2:#39ff14;--bg-dark:#050c14;--bg-card:#0a1628;--text-main:#e8f4fd;--text-muted:#7a9bb5;--border:rgba(0,212,255,0.18);--danger:#ff3b5c;--warning:#ffc107;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg-dark);color:var(--text-main);font-family:'Noto Sans Bengali',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+    .navbar{background:rgba(5,12,20,0.97)!important;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;}
+    .navbar-brand{font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700;color:var(--primary)!important;letter-spacing:2px;text-shadow:0 0 20px rgba(0,212,255,0.5);}
+    .navbar-brand span{color:var(--accent);}
+    .nav-link{color:var(--text-muted)!important;font-weight:500;padding:0.5rem 1rem!important;transition:all 0.3s;position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--primary);transform:scaleX(0);transition:transform 0.3s;}
+    .nav-link:hover{color:var(--primary)!important;}.nav-link:hover::after{transform:scaleX(1);}
+    .nav-link.active{color:var(--primary)!important;}
+    .btn-nav-report{background:linear-gradient(135deg,var(--accent),#ff4500);border:none;color:#fff!important;border-radius:6px;font-weight:600;padding:0.4rem 1.2rem;transition:all 0.3s;}
+    /* HERO */
+    .page-hero{position:relative;padding:5rem 0 3rem;z-index:1;}
+    .hero-glow{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,92,0.1) 0%,transparent 70%);top:-80px;right:-50px;pointer-events:none;}
+    .page-tag{display:inline-block;background:rgba(255,59,92,0.1);border:1px solid rgba(255,59,92,0.3);color:var(--danger);padding:0.3rem 1rem;border-radius:30px;font-size:0.8rem;font-weight:700;margin-bottom:1rem;}
+    .page-hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:1rem;}
+    /* EMERGENCY BANNER */
+    .emergency-banner{background:linear-gradient(135deg,rgba(255,59,92,0.12),rgba(255,107,53,0.08));border:1px solid rgba(255,59,92,0.3);border-radius:14px;padding:1.5rem 2rem;margin-bottom:3rem;position:relative;z-index:1;}
+    .emergency-banner h5{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:var(--danger);margin-bottom:0.5rem;}
+    .emergency-numbers{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:0.8rem;}
+    .em-num{display:flex;align-items:center;gap:0.5rem;}
+    .em-num .num{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:var(--primary);}
+    .em-num .lbl{font-size:0.8rem;color:var(--text-muted);}
+    /* FORM CARD */
+    .form-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative;z-index:1;}
+    .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--danger),var(--accent));border-radius:16px 16px 0 0;}
+    .form-section-title{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:1.2rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem;}
+    /* FORM ELEMENTS */
+    .form-label{color:var(--text-muted);font-size:0.88rem;font-weight:500;margin-bottom:0.4rem;}
+    .form-label .req{color:var(--danger);}
+    .form-control,.form-select{background:rgba(5,12,20,0.8)!important;border:1px solid var(--border)!important;color:var(--text-main)!important;border-radius:10px!important;padding:0.7rem 1rem!important;font-family:'Noto Sans Bengali',sans-serif!important;font-size:0.9rem!important;transition:border-color 0.3s!important;}
+    .form-control:focus,.form-select:focus{border-color:var(--primary)!important;outline:none!important;box-shadow:0 0 0 3px rgba(0,212,255,0.1)!important;}
+    .form-control::placeholder{color:var(--text-muted)!important;}
+    .form-select option{background:var(--bg-dark);color:var(--text-main);}
+    textarea.form-control{min-height:130px;resize:vertical;}
+    /* FILE UPLOAD */
+    .file-upload-area{border:2px dashed var(--border);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(0,212,255,0.02);}
+    .file-upload-area:hover,.file-upload-area.drag-over{border-color:var(--primary);background:rgba(0,212,255,0.06);}
+    .file-upload-area .upload-icon{font-size:2.2rem;display:block;margin-bottom:0.8rem;color:var(--text-muted);}
+    .file-upload-area p{color:var(--text-muted);font-size:0.88rem;margin:0;}
+    .file-upload-area small{color:var(--text-muted);font-size:0.78rem;}
+    #fileInput{display:none;}
+    .file-list{margin-top:0.8rem;}
+    .file-item{display:flex;align-items:center;justify-content:space-between;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:8px;padding:0.5rem 0.8rem;margin-bottom:0.4rem;font-size:0.85rem;}
+    .file-item-name{display:flex;align-items:center;gap:0.5rem;color:var(--primary);}
+    .file-remove{background:none;border:none;color:var(--danger);cursor:pointer;font-size:1rem;padding:0;}
+    /* PRIVACY DISCLAIMER */
+    .privacy-box{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;}
+    .privacy-box h6{font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:700;color:var(--primary);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.4rem;}
+    .privacy-box p,.privacy-box li{color:var(--text-muted);font-size:0.85rem;line-height:1.75;}
+    .privacy-box ul{padding-left:1.2rem;margin-top:0.5rem;}
+    /* SUBMIT BUTTON */
+    .btn-submit{background:linear-gradient(135deg,var(--danger),var(--accent));border:none;color:#fff;font-weight:700;padding:0.9rem 2.5rem;border-radius:10px;font-size:1rem;cursor:pointer;transition:all 0.3s;width:100%;font-family:'Noto Sans Bengali',sans-serif;box-shadow:0 0 20px rgba(255,59,92,0.3);}
+    .btn-submit:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(255,59,92,0.5);}
+    .btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+    /* SIDEBAR */
+    .contact-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;position:relative;z-index:1;transition:all 0.3s;}
+    .contact-card:hover{border-color:rgba(0,212,255,0.3);}
+    .contact-card-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text-main);display:flex;align-items:center;gap:0.5rem;}
+    .contact-item{display:flex;align-items:flex-start;gap:0.8rem;padding:0.6rem 0;border-bottom:1px solid rgba(0,212,255,0.07);}
+    .contact-item:last-child{border-bottom:none;}
+    .contact-item .c-icon{min-width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+    .contact-item .c-info .c-label{font-size:0.75rem;color:var(--text-muted);display:block;}
+    .contact-item .c-info .c-value{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:var(--primary);}
+    /* VOLUNTEER EXPERTS */
+    .expert-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;position:relative;z-index:1;transition:all 0.3s;}
+    .expert-card:hover{border-color:rgba(0,212,255,0.3);}
+    .expert-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+    .expert-info .name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;}
+    .expert-info .role{font-size:0.78rem;color:var(--text-muted);}
+    .expert-info .status{font-size:0.75rem;display:flex;align-items:center;gap:0.3rem;margin-top:0.3rem;}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);display:inline-block;animation:blink 1.5s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.4;}}
+    /* SUCCESS */
+    .success-overlay{display:none;position:fixed;inset:0;background:rgba(5,12,20,0.95);z-index:9999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:2rem;}
+    .success-overlay.show{display:flex;animation:fadeIn 0.5s ease;}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .success-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,rgba(57,255,20,0.2),rgba(0,212,255,0.2));border:2px solid var(--accent2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1.5rem;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,0.4);}50%{box-shadow:0 0 0 20px rgba(57,255,20,0);}}
+    .success-id{font-family:'Rajdhani',sans-serif;font-size:1.5rem;color:var(--primary);margin:1rem 0;}
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(25px);transition:all 0.6s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    /* CHAR COUNT */
+    .char-count{font-size:0.75rem;color:var(--text-muted);text-align:right;margin-top:3px;}
+    footer{background:rgba(5,12,20,0.98);border-top:1px solid var(--border);padding:2rem 0 1rem;position:relative;z-index:1;}
+    .footer-brand{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--primary);}
+    .footer-link{display:block;color:var(--text-muted);text-decoration:none;font-size:0.88rem;padding:0.2rem 0;transition:color 0.3s;}
+    .footer-link:hover{color:var(--primary);}
+    .footer-title{color:var(--text-main);font-weight:700;margin-bottom:1rem;font-family:'Rajdhani',sans-serif;}
+    @media(max-width:768px){.form-card{padding:1.5rem;}.emergency-numbers{gap:0.8rem;}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-shield-fill-check me-2"></i>Cyber<span>Shield</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="threats.html"><i class="bi bi-bug me-1"></i>হুমকি তথ্য</a></li>
+        <li class="nav-item"><a class="nav-link" href="recovery.html"><i class="bi bi-arrow-clockwise me-1"></i>রিকভারি গাইড</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-collection-play me-1"></i>রিসোর্স গ্যালারি</a></li>
+        <li class="nav-item ms-2"><a class="nav-link btn-nav-report active" href="report.html"><i class="bi bi-exclamation-triangle me-1"></i>রিপোর্ট করুন</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <span class="page-tag"><i class="bi bi-shield-exclamation me-1"></i> ঘটনা রিপোর্ট ও বিশেষজ্ঞ পরামর্শ</span>
+    <h1>সাইবার ঘটনা <span style="color:var(--danger)">রিপোর্ট করুন</span></h1>
+    <p style="color:var(--text-muted);max-width:650px;line-height:1.8;">সন্দেহজনক লিঙ্ক, ফিশিং প্রচেষ্টা বা সাইবার হামলার শিকার হলে আমাদের নিরাপদ ফর্মের মাধ্যমে রিপোর্ট করুন। আমাদের নিরাপত্তা বিশেষজ্ঞরা আপনাকে সাহায্য করতে সদা প্রস্তুত।</p>
+  </div>
+</section>
+
+<div class="container" style="position:relative;z-index:1;padding-bottom:5rem;">
+
+  <!-- EMERGENCY BANNER -->
+  <div class="emergency-banner reveal">
+    <h5><i class="bi bi-lightning-fill me-2"></i>জরুরি সাহায্যের প্রয়োজন? এখনই কল করুন</h5>
+    <div class="emergency-numbers">
+      <div class="em-num">
+        <i class="bi bi-telephone-fill" style="color:var(--danger);font-size:1.2rem;"></i>
+        <div><div class="num">১৯৩০</div><div class="lbl">জাতীয় সাইবার হেল্পলাইন</div></div>
+      </div>
+      <div class="em-num">
+        <i class="bi bi-telephone-fill" style="color:var(--warning);font-size:1.2rem;"></i>
+        <div><div class="num">৯৯৯</div><div class="lbl">পুলিশ হেল্পলাইন</div></div>
+      </div>
+      <div class="em-num">
+        <i class="bi bi-telephone-fill" style="color:var(--accent2);font-size:1.2rem;"></i>
+        <div><div class="num">১৬২৪৭</div><div class="lbl">bKash সাপোর্ট</div></div>
+      </div>
+      <div class="em-num">
+        <i class="bi bi-envelope-fill" style="color:var(--primary);font-size:1.2rem;"></i>
+        <div><div class="num" style="font-size:0.9rem;">incident@cirt.gov.bd</div><div class="lbl">CIRT বাংলাদেশ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ═══ FORM COLUMN ═══ -->
+    <div class="col-lg-8">
+      <div class="form-card reveal">
+        <h3 style="font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">
+          <i class="bi bi-file-earmark-lock me-2" style="color:var(--primary)"></i>নিরাপদ ঘটনা রিপোর্ট ফর্ম
+        </h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:2rem;">সকল তথ্য সম্পূর্ণ গোপনীয় ও এনক্রিপ্টেড। <i class="bi bi-lock-fill text-primary"></i></p>
+
+        <form id="reportForm" novalidate>
+
+          <!-- SECTION 1: PERSONAL INFO -->
+          <div class="form-section-title"><i class="bi bi-person-circle" style="color:var(--primary)"></i>ব্যক্তিগত তথ্য</div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">আপনার নাম <span class="req">*</span></label>
+              <input type="text" class="form-control" id="fullName" placeholder="আপনার পুরো নাম লিখুন" required/>
+              <div class="invalid-feedback" style="color:var(--danger);font-size:0.8rem;">নাম প্রদান করুন।</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ইমেইল ঠিকানা <span class="req">*</span></label>
+              <input type="email" class="form-control" id="email" placeholder="example@email.com" required/>
+              <div class="invalid-feedback" style="color:var(--danger);font-size:0.8rem;">সঠিক ইমেইল দিন।</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ফোন নম্বর <span class="req">*</span></label>
+              <input type="tel" class="form-control" id="phone" placeholder="০১XXXXXXXXX" required/>
+              <div class="invalid-feedback" style="color:var(--danger);font-size:0.8rem;">ফোন নম্বর দিন।</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">জেলা / শহর</label>
+              <input type="text" class="form-control" id="location" placeholder="যেমন: ঢাকা, চট্টগ্রাম..."/>
+            </div>
+          </div>
+
+          <!-- SECTION 2: INCIDENT DETAILS -->
+          <div class="form-section-title"><i class="bi bi-bug" style="color:var(--danger)"></i>ঘটনার বিবরণ</div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">হুমকির ধরন <span class="req">*</span></label>
+              <select class="form-select" id="threatCategory" required>
+                <option value="" disabled selected>হুমকির ধরন বেছে নিন</option>
+                <optgroup label="আর্থিক প্রতারণা">
+                  <option value="mobile-banking">মোবাইল ব্যাংকিং প্রতারণা (bKash/Nagad)</option>
+                  <option value="bank-fraud">ব্যাংক অ্যাকাউন্ট হ্যাক</option>
+                  <option value="online-scam">অনলাইন কেনাকাটায় প্রতারণা</option>
+                </optgroup>
+                <optgroup label="অ্যাকাউন্ট হ্যাকিং">
+                  <option value="facebook-hack">ফেসবুক/ইনস্টাগ্রাম হ্যাক</option>
+                  <option value="email-hack">ইমেইল হ্যাক</option>
+                  <option value="whatsapp-hack">WhatsApp হ্যাক</option>
+                </optgroup>
+                <optgroup label="ম্যালওয়্যার ও ভাইরাস">
+                  <option value="ransomware">র‍্যানসমওয়্যার</option>
+                  <option value="malware">ম্যালওয়্যার / ভাইরাস</option>
+                  <option value="spyware">স্পাইওয়্যার</option>
+                </optgroup>
+                <optgroup label="অন্যান্য">
+                  <option value="phishing">ফিশিং (সন্দেহজনক লিঙ্ক/ইমেইল)</option>
+                  <option value="blackmail">সাইবার ব্ল্যাকমেইল</option>
+                  <option value="harassment">সাইবার হয়রানি</option>
+                  <option value="identity-theft">পরিচয় চুরি</option>
+                  <option value="other">অন্যান্য</option>
+                </optgroup>
+              </select>
+              <div class="invalid-feedback" style="color:var(--danger);font-size:0.8rem;">হুমকির ধরন বেছে নিন।</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ঘটনার তারিখ ও সময় <span class="req">*</span></label>
+              <input type="datetime-local" class="form-control" id="incidentDate" required/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ঘটনার মাধ্যম</label>
+              <select class="form-select" id="medium">
+                <option value="">বেছে নিন</option>
+                <option>ইমেইল</option>
+                <option>SMS / WhatsApp</option>
+                <option>ফেসবুক / ইনস্টাগ্রাম</option>
+                <option>ওয়েবসাইট লিঙ্ক</option>
+                <option>ফোন কল</option>
+                <option>অ্যাপ ডাউনলোড</option>
+                <option>অন্যান্য</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">আর্থিক ক্ষতির পরিমাণ (যদি হয়)</label>
+              <div style="position:relative;">
+                <span style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem;">৳</span>
+                <input type="number" class="form-control" id="loss" placeholder="০" style="padding-left:2rem !important;"/>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">সন্দেহজনক লিঙ্ক / URL (যদি থাকে)</label>
+              <input type="text" class="form-control" id="suspiciousUrl" placeholder="https://suspicious-link.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">ঘটনার বিস্তারিত বিবরণ <span class="req">*</span></label>
+              <textarea class="form-control" id="description" placeholder="কী ঘটেছে, কীভাবে ঘটেছে, কোনো বার্তা পেয়েছিলেন কিনা—সব বিস্তারিত লিখুন। যত বেশি তথ্য দেবেন, আমরা তত ভালো সাহায্য করতে পারব।" required maxlength="2000" oninput="updateCharCount()"></textarea>
+              <div class="char-count"><span id="charCount">০</span>/২০০০ অক্ষর</div>
+              <div class="invalid-feedback" style="color:var(--danger);font-size:0.8rem;">বিবরণ প্রদান করুন।</div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: FILE UPLOAD -->
+          <div class="form-section-title"><i class="bi bi-paperclip" style="color:var(--warning)"></i>প্রমাণ সংযুক্ত করুন</div>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">স্ক্রিনশট, ইমেইল বা অন্যান্য প্রমাণ আপলোড করুন। এগুলো তদন্তে সাহায্য করবে।</p>
+          <div class="file-upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+            <span class="upload-icon"><i class="bi bi-cloud-upload"></i></span>
+            <p>এখানে ফাইল ছেড়ে দিন অথবা ক্লিক করে আপলোড করুন</p>
+            <small>সর্বোচ্চ ৫টি ফাইল • প্রতিটি ১০MB পর্যন্ত • JPG, PNG, PDF, DOC গ্রহণযোগ্য</small>
+          </div>
+          <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" onchange="handleFiles(this.files)"/>
+          <div class="file-list" id="fileList"></div>
+
+          <!-- SECTION 4: EXPERT REQUEST -->
+          <div class="form-section-title mt-4"><i class="bi bi-headset" style="color:var(--accent2)"></i>বিশেষজ্ঞ পরামর্শ</div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">বিশেষজ্ঞের সাথে যোগাযোগের সময়</label>
+              <select class="form-select" id="preferredTime">
+                <option value="">পছন্দের সময় বেছে নিন</option>
+                <option>সকাল (৯টা - ১২টা)</option>
+                <option>দুপুর (১২টা - ৩টা)</option>
+                <option>বিকাল (৩টা - ৬টা)</option>
+                <option>সন্ধ্যা (৬টা - ৯টা)</option>
+                <option>যেকোনো সময়</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">যোগাযোগের মাধ্যম</label>
+              <select class="form-select" id="contactMethod">
+                <option value="">বেছে নিন</option>
+                <option>ফোন কল</option>
+                <option>WhatsApp</option>
+                <option>ইমেইল</option>
+                <option>ভিডিও কল</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PRIVACY DISCLAIMER -->
+          <div class="privacy-box">
+            <h6><i class="bi bi-shield-lock-fill"></i> গোপনীয়তা নীতি ও ডেটা নিরাপত্তা</h6>
+            <p>আপনার প্রদত্ত তথ্য সম্পূর্ণ নিরাপদ ও গোপনীয়। আমরা প্রতিশ্রুতি দিচ্ছি:</p>
+            <ul>
+              <li>আপনার ব্যক্তিগত তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রি বা শেয়ার করা হবে না।</li>
+              <li>সকল ডেটা AES-256 এনক্রিপশন দিয়ে সুরক্ষিত।</li>
+              <li>তদন্তের প্রয়োজনে শুধুমাত্র অনুমোদিত আইন প্রয়োগকারী সংস্থার সাথে তথ্য শেয়ার হতে পারে।</li>
+              <li>আপনার রিপোর্ট ৩ বছর পর স্বয়ংক্রিয়ভাবে মুছে যাবে।</li>
+              <li>বেনামে রিপোর্ট করার সুবিধা: নাম ও ফোন ঐচ্ছিক।</li>
+            </ul>
+          </div>
+
+          <!-- CONSENT -->
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="consent" required style="background:var(--bg-dark);border-color:var(--border);"/>
+              <label class="form-check-label" for="consent" style="color:var(--text-muted);font-size:0.88rem;">
+                আমি গোপনীয়তা নীতিতে সম্মত এবং প্রদত্ত তথ্য সত্য বলে নিশ্চিত করছি। <span class="req">*</span>
+              </label>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newsletter" style="background:var(--bg-dark);border-color:var(--border);"/>
+              <label class="form-check-label" for="newsletter" style="color:var(--text-muted);font-size:0.88rem;">
+                সর্বশেষ সাইবার হুমকির সতর্কতা ইমেইলে পেতে চাই।
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="bi bi-send-fill me-2"></i>রিপোর্ট জমা দিন (নিরাপদ ও গোপনীয়)
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <div class="col-lg-4">
+
+      <!-- Emergency Contacts -->
+      <div class="contact-card reveal">
+        <div class="contact-card-title"><i class="bi bi-telephone-fill" style="color:var(--danger);"></i> জরুরি যোগাযোগ</div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(255,59,92,0.15);"><i class="bi bi-telephone-fill" style="color:var(--danger);"></i></div>
+          <div class="c-info">
+            <span class="c-label">জাতীয় সাইবার হেল্পলাইন</span>
+            <span class="c-value">১৯৩০</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(0,212,255,0.1);"><i class="bi bi-telephone-fill" style="color:var(--primary);"></i></div>
+          <div class="c-info">
+            <span class="c-label">পুলিশ হেল্পলাইন</span>
+            <span class="c-value">৯৯৯</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(57,255,20,0.1);"><i class="bi bi-telephone-fill" style="color:var(--accent2);"></i></div>
+          <div class="c-info">
+            <span class="c-label">র‍্যাব হেল্পলাইন</span>
+            <span class="c-value">১০৩</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(255,107,53,0.1);"><i class="bi bi-telephone-fill" style="color:var(--accent);"></i></div>
+          <div class="c-info">
+            <span class="c-label">bKash কাস্টমার কেয়ার</span>
+            <span class="c-value">১৬২৪৭</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(255,193,7,0.1);"><i class="bi bi-telephone-fill" style="color:var(--warning);"></i></div>
+          <div class="c-info">
+            <span class="c-label">Nagad কাস্টমার কেয়ার</span>
+            <span class="c-value">১৬১৬৭</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online Portals -->
+      <div class="contact-card reveal">
+        <div class="contact-card-title"><i class="bi bi-globe" style="color:var(--primary);"></i> অনলাইন রিপোর্ট পোর্টাল</div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(0,212,255,0.1);"><i class="bi bi-shield-fill-check" style="color:var(--primary);"></i></div>
+          <div class="c-info">
+            <span class="c-label">BD Cyber Crime Portal</span>
+            <span class="c-value" style="font-size:0.8rem;">cybercrime.police.gov.bd</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(57,255,20,0.1);"><i class="bi bi-pc-display-horizontal" style="color:var(--accent2);"></i></div>
+          <div class="c-info">
+            <span class="c-label">CIRT Bangladesh</span>
+            <span class="c-value" style="font-size:0.8rem;">cirt.gov.bd</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon" style="background:rgba(255,107,53,0.1);"><i class="bi bi-envelope-fill" style="color:var(--accent);"></i></div>
+          <div class="c-info">
+            <span class="c-label">CIRT ইমেইল</span>
+            <span class="c-value" style="font-size:0.8rem;">incident@cirt.gov.bd</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volunteer Experts -->
+      <div class="contact-card reveal">
+        <div class="contact-card-title"><i class="bi bi-people-fill" style="color:var(--accent2);"></i> স্বেচ্ছাসেবী বিশেষজ্ঞ দল</div>
+        <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:1rem;">আমাদের প্রশিক্ষিত স্বেচ্ছাসেবী বিশেষজ্ঞরা সাইবার ঘটনায় বিনামূল্যে সাহায্য করেন।</p>
+        <div class="expert-card">
+          <div class="expert-avatar" style="background:rgba(0,212,255,0.1);">👨‍💻</div>
+          <div class="expert-info">
+            <div class="name">আরিফ হোসেন</div>
+            <div class="role">সাইবার সিকিউরিটি বিশ্লেষক</div>
+            <div class="status"><span class="status-dot"></span><span style="color:var(--accent2);font-size:0.75rem;">অনলাইন</span></div>
+          </div>
+        </div>
+        <div class="expert-card">
+          <div class="expert-avatar" style="background:rgba(255,107,53,0.1);">👩‍💻</div>
+          <div class="expert-info">
+            <div class="name">নাফিসা রহমান</div>
+            <div class="role">ডিজিটাল ফরেনসিক বিশেষজ্ঞ</div>
+            <div class="status"><span class="status-dot"></span><span style="color:var(--accent2);font-size:0.75rem;">অনলাইন</span></div>
+          </div>
+        </div>
+        <div class="expert-card">
+          <div class="expert-avatar" style="background:rgba(57,255,20,0.1);">🧑‍💻</div>
+          <div class="expert-info">
+            <div class="name">তানভীর আহমেদ</div>
+            <div class="role">নেটওয়ার্ক নিরাপত্তা প্রকৌশলী</div>
+            <div class="status" style="color:var(--text-muted);font-size:0.75rem;"><i class="bi bi-clock me-1"></i>২ ঘন্টার মধ্যে ফিরবেন</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips Card -->
+      <div class="contact-card reveal">
+        <div class="contact-card-title"><i class="bi bi-lightbulb-fill" style="color:var(--warning);"></i> রিপোর্ট করার টিপস</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px solid rgba(0,212,255,0.07);font-size:0.85rem;color:var(--text-muted);">
+            <i class="bi bi-check-circle-fill" style="color:var(--accent2);margin-top:3px;flex-shrink:0;"></i>
+            যত দ্রুত সম্ভব রিপোর্ট করুন—সময় যত দ্রুত যায়, তদন্ত তত কঠিন হয়।
+          </li>
+          <li style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px solid rgba(0,212,255,0.07);font-size:0.85rem;color:var(--text-muted);">
+            <i class="bi bi-check-circle-fill" style="color:var(--accent2);margin-top:3px;flex-shrink:0;"></i>
+            সব স্ক্রিনশট আপলোড করুন—এগুলো শক্তিশালী প্রমাণ।
+          </li>
+          <li style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px solid rgba(0,212,255,0.07);font-size:0.85rem;color:var(--text-muted);">
+            <i class="bi bi-check-circle-fill" style="color:var(--accent2);margin-top:3px;flex-shrink:0;"></i>
+            সন্দেহজনক ব্যক্তির ফোন নম্বর বা অ্যাকাউন্ট নাম উল্লেখ করুন।
+          </li>
+          <li style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.5rem 0;font-size:0.85rem;color:var(--text-muted);">
+            <i class="bi bi-check-circle-fill" style="color:var(--accent2);margin-top:3px;flex-shrink:0;"></i>
+            রিপোর্ট করার পরেও সন্দেহজনক ব্যক্তির সাথে যোগাযোগ বন্ধ রাখুন।
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-circle">✓</div>
+  <h2 style="font-family:'Rajdhani',sans-serif;font-size:2rem;color:var(--accent2);">রিপোর্ট সফলভাবে জমা হয়েছে!</h2>
+  <div class="success-id">রিপোর্ট নম্বর: <span id="reportId" style="color:var(--primary)"></span></div>
+  <p style="color:var(--text-muted);max-width:450px;line-height:1.8;margin-bottom:2rem;">আমরা আপনার রিপোর্টটি পর্যালোচনা করব এবং ২৪ ঘন্টার মধ্যে আপনার ইমেইলে আপডেট পাঠাব। ততক্ষণ পর্যন্ত আমাদের রিকভারি গাইড অনুসরণ করুন।</p>
+  <div class="d-flex gap-3 flex-wrap justify-content-center">
+    <a href="recovery.html" class="btn" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#000;font-weight:700;padding:0.7rem 1.8rem;border-radius:8px;">রিকভারি গাইড দেখুন</a>
+    <button onclick="document.getElementById('successOverlay').classList.remove('show')" class="btn" style="border:1px solid var(--border);color:var(--text-muted);padding:0.7rem 1.8rem;border-radius:8px;background:transparent;">ফিরে যান</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-3">
+      <div class="col-md-4">
+        <div class="footer-brand"><i class="bi bi-shield-fill-check me-2"></i>CyberShield</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem;">বাংলাদেশের সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম।</p>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">দ্রুত লিঙ্ক</div>
+        <a href="index.html" class="footer-link">হোম</a>
+        <a href="threats.html" class="footer-link">হুমকি তথ্য</a>
+        <a href="recovery.html" class="footer-link">রিকভারি গাইড</a>
+        <a href="gallery.html" class="footer-link">রিসোর্স গ্যালারি</a>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">যোগাযোগ</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>সাইবার হেল্পলাইন: ১৯৩০</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;"><i class="bi bi-envelope me-2" style="color:var(--primary)"></i>cybercrime@police.gov.bd</p>
+      </div>
+    </div>
+    <div class="text-center border-top pt-3" style="color:var(--text-muted);font-size:0.85rem;border-color:var(--border)!important;">
+      © ২০২৪ CyberShield | সকল তথ্য সুরক্ষিত ও গোপনীয়
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e,i)=>{if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*80);});
+  },{threshold:0.05});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // Char count
+  function updateCharCount() {
+    const len = document.getElementById('description').value.length;
+    document.getElementById('charCount').textContent = len;
+  }
+
+  // File handling
+  let uploadedFiles = [];
+  function handleFiles(files) {
+    Array.from(files).forEach(f => {
+      if(uploadedFiles.length >= 5) { alert('সর্বোচ্চ ৫টি ফাইল আপলোড করা যাবে।'); return; }
+      if(f.size > 10*1024*1024) { alert(f.name + ': ফাইলটি ১০MB এর বেশি।'); return; }
+      uploadedFiles.push(f);
+      renderFileList();
+    });
+  }
+  function renderFileList() {
+    const list = document.getElementById('fileList');
+    list.innerHTML = uploadedFiles.map((f,i) => `
+      <div class="file-item">
+        <span class="file-item-name"><i class="bi bi-file-earmark-image"></i>${f.name} <span style="color:var(--text-muted);font-size:0.75rem;">(${(f.size/1024).toFixed(1)}KB)</span></span>
+        <button class="file-remove" onclick="removeFile(${i})"><i class="bi bi-x-circle-fill"></i></button>
+      </div>`).join('');
+  }
+  function removeFile(i) { uploadedFiles.splice(i,1); renderFileList(); }
+  function dragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+  function dragLeave(e) { document.getElementById('dropZone').classList.remove('drag-over'); }
+  function dropFile(e) { e.preventDefault(); dragLeave(e); handleFiles(e.dataTransfer.files); }
+
+  // Form submit
+  document.getElementById('reportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    let valid = true;
+    ['fullName','email','phone','threatCategory','incidentDate','description'].forEach(id => {
+      const el = document.getElementById(id);
+      if(!el.value.trim()) { el.classList.add('is-invalid'); valid = false; }
+      else el.classList.remove('is-invalid');
+    });
+    if(!document.getElementById('consent').checked) {
+      document.getElementById('consent').style.outline = '2px solid var(--danger)';
+      valid = false;
+    } else document.getElementById('consent').style.outline = '';
+    if(!valid) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+
+    // Show loading
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>রিপোর্ট পাঠানো হচ্ছে...';
+
+    setTimeout(() => {
+      const id = 'CS-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random()*1000);
+      document.getElementById('reportId').textContent = id;
+      document.getElementById('successOverlay').classList.add('show');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>রিপোর্ট জমা দিন (নিরাপদ ও গোপনীয়)';
+      form.reset();
+      uploadedFiles = [];
+      renderFileList();
+      document.getElementById('charCount').textContent = '০';
+    }, 2000);
+  });
+</script>
+</body>
+</html>

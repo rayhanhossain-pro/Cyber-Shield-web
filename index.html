@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="সাইবারশিল্ড - সম্প্রদায়ের জন্য সাইবার নিরাপত্তা সচেতনতা হাব। ডিজিটাল হুমকি থেকে নিজেকে রক্ষা করুন।"/>
+  <title>CyberShield – সাইবার নিরাপত্তা সচেতনতা হাব</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CyberShield Awareness Hub",
+    "url": "https://cybershield.example.com",
+    "description": "সম্প্রদায়ের সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://cybershield.example.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #00d4ff;
+      --primary-dark: #0099bb;
+      --accent: #ff6b35;
+      --accent2: #39ff14;
+      --bg-dark: #050c14;
+      --bg-card: #0a1628;
+      --bg-card2: #0d1f3c;
+      --text-main: #e8f4fd;
+      --text-muted: #7a9bb5;
+      --border: rgba(0,212,255,0.18);
+      --danger: #ff3b5c;
+      --warning: #ffc107;
+      --success: #39ff14;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── ANIMATED GRID BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: rgba(5,12,20,0.95) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary) !important;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(0,212,255,0.5);
+    }
+
+    .navbar-brand span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1rem; right: 1rem;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .nav-link:hover { color: var(--primary) !important; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link.active { color: var(--primary) !important; }
+
+    .btn-nav-report {
+      background: linear-gradient(135deg, var(--accent), #ff4500);
+      border: none;
+      color: #fff !important;
+      border-radius: 6px;
+      font-weight: 600;
+      padding: 0.4rem 1.2rem;
+      transition: all 0.3s;
+      box-shadow: 0 0 15px rgba(255,107,53,0.4);
+    }
+
+    .btn-nav-report:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(255,107,53,0.6);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+      bottom: -50px; left: -80px;
+      pointer-events: none;
+      animation: pulse 5s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--primary);
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      max-width: 560px;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .hero-btns { animation: fadeInUp 0.8s ease 0.6s both; }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      color: #000;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(0,212,255,0.4);
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px rgba(0,212,255,0.6);
+      color: #000;
+    }
+
+    .btn-outline-glow {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-glow:hover {
+      background: rgba(0,212,255,0.1);
+      transform: translateY(-3px);
+      color: var(--primary);
+    }
+
+    /* Shield Icon SVG Animation */
+    .hero-shield {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 1s ease 0.3s both;
+    }
+
+    .shield-svg {
+      width: 280px; height: 280px;
+      filter: drop-shadow(0 0 30px rgba(0,212,255,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ─── THREAT TICKER ─── */
+    .ticker-wrap {
+      background: rgba(255,59,92,0.08);
+      border-top: 1px solid rgba(255,59,92,0.3);
+      border-bottom: 1px solid rgba(255,59,92,0.3);
+      padding: 0.7rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-label {
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 1rem;
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      letter-spacing: 1px;
+    }
+
+    .ticker-content {
+      display: flex;
+      animation: ticker 30s linear infinite;
+      padding-left: 120px;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      padding: 0 3rem;
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .ticker-item::before { content: '⚠ '; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header { text-align: center; margin-bottom: 3rem; }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .section-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* ─── MISSION SECTION ─── */
+    .mission-section { padding: 5rem 0; position: relative; z-index: 1; }
+
+    .mission-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      height: 100%;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .mission-card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.4); }
+    .mission-card:hover::before { transform: scaleX(1); }
+
+    .mission-icon {
+      width: 60px; height: 60px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-card h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .mission-card p { color: var(--text-muted); line-height: 1.8; font-size: 0.95rem; }
+
+    /* ─── THREAT ALERTS ─── */
+    .threats-section { padding: 5rem 0; position: relative; z-index: 1; }
+    .section-bg { background: rgba(10,22,40,0.5); }
+
+    .threat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .threat-card:hover { transform: translateY(-4px); border-color: rgba(255,59,92,0.4); }
+
+    .threat-severity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .severity-critical { background: rgba(255,59,92,0.15); color: var(--danger); border: 1px solid rgba(255,59,92,0.3); }
+    .severity-high { background: rgba(255,150,0,0.15); color: #ff9600; border: 1px solid rgba(255,150,0,0.3); }
+    .severity-medium { background: rgba(255,193,7,0.15); color: var(--warning); border: 1px solid rgba(255,193,7,0.3); }
+
+    .threat-card h5 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .threat-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
+
+    .threat-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .threat-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ─── QUICK TIPS ─── */
+    .tips-section { padding: 5rem 0; position: relative; z-index: 1; }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .tip-item:hover { border-color: rgba(57,255,20,0.3); transform: translateX(5px); }
+
+    .tip-number {
+      min-width: 44px; height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(57,255,20,0.15), rgba(0,212,255,0.15));
+      border: 1px solid rgba(57,255,20,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .tip-content h6 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .tip-content p { font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+    /* ─── TOOLS SECTION ─── */
+    .tools-section { padding: 5rem 0; position: relative; z-index: 1; }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0,212,255,0.1);
+    }
+
+    .tool-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .tool-card h5 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .tool-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+
+    .tool-badge {
+      display: inline-block;
+      background: rgba(57,255,20,0.1);
+      border: 1px solid rgba(57,255,20,0.3);
+      color: var(--accent2);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      padding: 5rem 0;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(255,107,53,0.05));
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 20px;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(0,212,255,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cta-box p { color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.8; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: rgba(5,12,20,0.98);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; }
+
+    .footer-title {
+      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+      transition: color 0.3s;
+    }
+
+    .footer-link:hover { color: var(--primary); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scroll animations */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero { padding: 5rem 0 3rem; }
+      .shield-svg { width: 200px; height: 200px; }
+      .hero-stats { gap: 1rem; }
+      .stat-number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-shield-fill-check me-2"></i>Cyber<span>Shield</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="threats.html"><i class="bi bi-bug me-1"></i>হুমকি তথ্য</a></li>
+        <li class="nav-item"><a class="nav-link" href="recovery.html"><i class="bi bi-arrow-clockwise me-1"></i>রিকভারি গাইড</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-collection-play me-1"></i>রিসোর্স গ্যালারি</a></li>
+        <li class="nav-item ms-2"><a class="nav-link btn-nav-report" href="report.html"><i class="bi bi-exclamation-triangle me-1"></i>রিপোর্ট করুন</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ THREAT TICKER ═══ -->
+<div class="ticker-wrap">
+  <div class="ticker-label">সতর্কতা</div>
+  <div class="ticker-content">
+    <span class="ticker-item">বাংলাদেশে ফিশিং আক্রমণ ৪৫% বৃদ্ধি পেয়েছে</span>
+    <span class="ticker-item">নতুন র‍্যানসমওয়্যার "LockBit 4.0" সনাক্ত হয়েছে</span>
+    <span class="ticker-item">WhatsApp OTP স্ক্যামে সতর্ক থাকুন</span>
+    <span class="ticker-item">সোশ্যাল মিডিয়া হ্যাকিং বৃদ্ধি পাচ্ছে</span>
+    <span class="ticker-item">মোবাইল ব্যাংকিং ম্যালওয়্যার শনাক্ত</span>
+    <span class="ticker-item">বাংলাদেশে ফিশিং আক্রমণ ৪৫% বৃদ্ধি পেয়েছে</span>
+    <span class="ticker-item">নতুন র‍্যানসমওয়্যার "LockBit 4.0" সনাক্ত হয়েছে</span>
+    <span class="ticker-item">WhatsApp OTP স্ক্যামে সতর্ক থাকুন</span>
+    <span class="ticker-item">সোশ্যাল মিডিয়া হ্যাকিং বৃদ্ধি পাচ্ছে</span>
+    <span class="ticker-item">মোবাইল ব্যাংকিং ম্যালওয়্যার শনাক্ত</span>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="hero-badge"><i class="bi bi-shield-check me-2"></i>বাংলাদেশের #১ সাইবার নিরাপত্তা হাব</div>
+        <h1>
+          আপনার ডিজিটাল জীবন<br/>
+          <span class="highlight">সুরক্ষিত রাখুন</span><br/>
+          সাইবারশিল্ডের সাথে
+        </h1>
+        <p class="hero-desc">
+          সাইবারশিল্ড হল একটি সম্প্রদায়-ভিত্তিক সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম যা আপনাকে
+          ডিজিটাল হুমকি চেনাতে, প্রতিরোধ করতে এবং আক্রমণ থেকে পুনরুদ্ধার করতে সাহায্য করে।
+          জ্ঞানই আপনার সেরা ঢাল।
+        </p>
+        <div class="hero-btns d-flex flex-wrap gap-3">
+          <a href="threats.html" class="btn btn-primary-glow">
+            <i class="bi bi-shield-exclamation me-2"></i>হুমকি জানুন
+          </a>
+          <a href="recovery.html" class="btn btn-outline-glow">
+            <i class="bi bi-play-circle me-2"></i>রিকভারি গাইড
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">৫০+</span>
+            <span class="stat-label">হুমকির ধরন</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">১০০+</span>
+            <span class="stat-label">নিরাপত্তা টিপস</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">২৪/৭</span>
+            <span class="stat-label">বিশেষজ্ঞ সহায়তা</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-shield">
+          <svg class="shield-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.9"/>
+                <stop offset="100%" style="stop-color:#0099bb;stop-opacity:0.6"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Outer shield -->
+            <path d="M100 10 L180 40 L180 120 C180 170 140 210 100 228 C60 210 20 170 20 120 L20 40 Z"
+              fill="url(#shieldGrad)" opacity="0.15" filter="url(#glow)"/>
+            <path d="M100 10 L180 40 L180 120 C180 170 140 210 100 228 C60 210 20 170 20 120 L20 40 Z"
+              fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.8"/>
+            <!-- Inner shield -->
+            <path d="M100 28 L162 52 L162 118 C162 158 132 192 100 208 C68 192 38 158 38 118 L38 52 Z"
+              fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1.5"/>
+            <!-- Check mark -->
+            <path d="M72 115 L90 135 L130 95" stroke="#00d4ff" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+            <!-- Decorative dots -->
+            <circle cx="100" cy="50" r="3" fill="#ff6b35" opacity="0.8"/>
+            <circle cx="50" cy="100" r="2" fill="#00d4ff" opacity="0.5"/>
+            <circle cx="150" cy="100" r="2" fill="#00d4ff" opacity="0.5"/>
+            <!-- Hex pattern -->
+            <circle cx="100" cy="120" r="35" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MISSION SECTION ═══ -->
+<section class="mission-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">আমাদের মিশন</span>
+      <h2>সাইবারশিল্ড কেন প্রয়োজন?</h2>
+      <div class="section-divider"></div>
+      <p>
+        ডিজিটাল বাংলাদেশে প্রতিদিন হাজারো মানুষ সাইবার অপরাধের শিকার হচ্ছেন। সঠিক জ্ঞান ও সচেতনতাই পারে আপনাকে সুরক্ষিত রাখতে।
+        সাইবারশিল্ড সেই জ্ঞান বাংলায় আপনার কাছে পৌঁছে দেয়।
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="mission-card">
+          <div class="mission-icon" style="background: rgba(0,212,255,0.1);">🛡️</div>
+          <h4>ডিজিটাল হাইজিন</h4>
+          <p>ডিজিটাল হাইজিন মানে হলো অনলাইনে নিজেকে সুস্থ ও সুরক্ষিত রাখার অভ্যাস গড়ে তোলা। শক্তিশালী পাসওয়ার্ড, দুই-স্তরীয় যাচাইকরণ এবং সফটওয়্যার আপডেট রাখা—এগুলোই ডিজিটাল হাইজিনের মূল স্তম্ভ।</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="mission-card">
+          <div class="mission-icon" style="background: rgba(255,107,53,0.1);">🎯</div>
+          <h4>হুমকি সনাক্তকরণ</h4>
+          <p>ফিশিং ইমেইল, জাল ওয়েবসাইট, সন্দেহজনক লিঙ্ক—এগুলো চেনার ক্ষমতা অর্জন করুন। আমাদের বিস্তারিত গাইড আপনাকে সাইবার অপরাধীদের কৌশল বুঝতে সাহায্য করবে।</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="mission-card">
+          <div class="mission-icon" style="background: rgba(57,255,20,0.1);">🔒</div>
+          <h4>ডেটা সুরক্ষা</h4>
+          <p>আপনার ব্যক্তিগত তথ্য, ব্যাংকিং ডেটা, ছবি ও নথিপত্র সুরক্ষিত রাখার সঠিক পদ্ধতি জানুন। এনক্রিপশন, ব্যাকআপ ও প্রাইভেসি সেটিংস সম্পর্কে জানুন।</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="mission-card">
+          <div class="mission-icon" style="background: rgba(255,193,7,0.1);">🚨</div>
+          <h4>দ্রুত পুনরুদ্ধার</h4>
+          <p>আক্রমণের শিকার হলে কী করবেন? আমাদের ধাপে ধাপে রিকভারি গাইড অনুসরণ করে দ্রুত আপনার অ্যাকাউন্ট ও ডিভাইস পুনরুদ্ধার করুন এবং ক্ষতি কমিয়ে আনুন।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LATEST THREAT ALERTS ═══ -->
+<section class="threats-section section-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">⚠ সর্বশেষ সতর্কতা</span>
+      <h2>সাম্প্রতিক সাইবার হুমকি</h2>
+      <div class="section-divider"></div>
+      <p>এই মুহূর্তে সক্রিয় সাইবার হুমকিগুলো সম্পর্কে সচেতন থাকুন এবং নিজেকে রক্ষা করুন।</p>
+    </div>
+    <div class="row g-4">
+      <!-- Threat 1 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-critical"><i class="bi bi-exclamation-octagon-fill"></i> সর্বোচ্চ ঝুঁকি</span>
+          <h5>বিকাশ/নগদ ক্লোনিং স্ক্যাম</h5>
+          <p>অপরাধীরা বিকাশ বা নগদ-এর নকল অ্যাপ তৈরি করে ব্যবহারকারীদের পিন ও OTP চুরি করছে। বিশেষত গ্রামাঞ্চলের ব্যবহারকারীরা বেশি ক্ষতিগ্রস্ত হচ্ছেন।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> মোবাইল ব্যাংকিং ব্যবহারকারী</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-danger mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+      <!-- Threat 2 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-high"><i class="bi bi-exclamation-triangle-fill"></i> উচ্চ ঝুঁকি</span>
+          <h5>WhatsApp OTP ফিশিং</h5>
+          <p>বন্ধু বা আত্মীয়ের ভান করে OTP চেয়ে WhatsApp অ্যাকাউন্ট দখল করা হচ্ছে। এরপর পরিচিতদের কাছে টাকা চাওয়া হচ্ছে।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> সব বয়সের ব্যবহারকারী</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-warning mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+      <!-- Threat 3 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-high"><i class="bi bi-exclamation-triangle-fill"></i> উচ্চ ঝুঁকি</span>
+          <h5>ফেসবুক লগইন ফিশিং</h5>
+          <p>নকল ফেসবুক লগইন পেজ তৈরি করে পাসওয়ার্ড ও ব্যক্তিগত তথ্য চুরি করা হচ্ছে। লিঙ্কের URL সবসময় যাচাই করুন।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> সোশ্যাল মিডিয়া ব্যবহারকারী</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-warning mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+      <!-- Threat 4 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-critical"><i class="bi bi-exclamation-octagon-fill"></i> সর্বোচ্চ ঝুঁকি</span>
+          <h5>র‍্যানসমওয়্যার আক্রমণ</h5>
+          <p>প্রতিষ্ঠান ও ব্যক্তিগত কম্পিউটারে র‍্যানসমওয়্যার ইনস্টল করে ফাইল এনক্রিপ্ট করে মুক্তিপণ দাবি করা হচ্ছে।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> ব্যবসা ও ব্যক্তি</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-danger mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+      <!-- Threat 5 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-medium"><i class="bi bi-dash-circle-fill"></i> মাঝারি ঝুঁকি</span>
+          <h5>ভুয়া চাকরির অফার</h5>
+          <p>অনলাইনে আকর্ষণীয় চাকরির প্রস্তাব দিয়ে ব্যক্তিগত তথ্য ও অর্থ আত্মসাৎ করা হচ্ছে। যেকোনো অফার যাচাই করুন।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> চাকরি প্রার্থীরা</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-secondary mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+      <!-- Threat 6 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="threat-card">
+          <span class="threat-severity severity-medium"><i class="bi bi-dash-circle-fill"></i> মাঝারি ঝুঁকি</span>
+          <h5>পাবলিক WiFi ঝুঁকি</h5>
+          <p>ক্যাফে বা শপিং মলের ফ্রি WiFi ব্যবহার করে হ্যাকাররা আপনার ডেটা চুরি করতে পারে। VPN ব্যবহার করুন।</p>
+          <div class="threat-meta">
+            <span><i class="bi bi-people"></i> পাবলিক WiFi ব্যবহারকারী</span>
+            <span><i class="bi bi-calendar"></i> সক্রিয়</span>
+          </div>
+          <a href="threats.html" class="btn btn-sm btn-outline-secondary mt-3">বিস্তারিত জানুন</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+      <a href="threats.html" class="btn btn-primary-glow">সকল হুমকি দেখুন <i class="bi bi-arrow-right ms-2"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SAFETY QUICK TIPS ═══ -->
+<section class="tips-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal">
+        <div class="section-header text-start">
+          <span class="section-tag">💡 দ্রুত পরামর্শ</span>
+          <h2>নিরাপত্তার সেরা টিপস</h2>
+          <div class="section-divider" style="margin: 1rem 0;"></div>
+          <p style="text-align:left;">
+            প্রতিদিনের এই সহজ অভ্যাসগুলো মেনে চললে আপনি ৯০% সাইবার আক্রমণ থেকে নিরাপদ থাকতে পারবেন।
+          </p>
+        </div>
+        <div class="mt-4">
+          <div class="tip-item">
+            <div class="tip-number">০১</div>
+            <div class="tip-content">
+              <h6>শক্তিশালী পাসওয়ার্ড ব্যবহার করুন</h6>
+              <p>কমপক্ষে ১২ অক্ষরের পাসওয়ার্ড ব্যবহার করুন যাতে বড় হাতের, ছোট হাতের, সংখ্যা ও বিশেষ চিহ্ন থাকে। প্রতিটি অ্যাকাউন্টে আলাদা পাসওয়ার্ড রাখুন।</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-number">০২</div>
+            <div class="tip-content">
+              <h6>দুই-স্তরীয় যাচাইকরণ (2FA) চালু করুন</h6>
+              <p>আপনার সকল গুরুত্বপূর্ণ অ্যাকাউন্টে Two-Factor Authentication চালু করুন। এটি আপনার অ্যাকাউন্টের সুরক্ষা দ্বিগুণ করে দেবে।</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-number">০৩</div>
+            <div class="tip-content">
+              <h6>সফটওয়্যার আপডেট রাখুন</h6>
+              <p>অপারেটিং সিস্টেম, ব্রাউজার ও অ্যাপ সবসময় আপডেট রাখুন। পুরনো সফটওয়্যারে নিরাপত্তা ত্রুটি থাকে যা হ্যাকাররা কাজে লাগায়।</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-number">০৪</div>
+            <div class="tip-content">
+              <h6>অজানা লিঙ্কে ক্লিক করবেন না</h6>
+              <p>SMS, ইমেইল বা সোশ্যাল মিডিয়ায় অপরিচিত লিঙ্কে ক্লিক করার আগে সতর্ক থাকুন। লিঙ্কের উৎস যাচাই করুন।</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-number">০৫</div>
+            <div class="tip-content">
+              <h6>নিয়মিত ব্যাকআপ নিন</h6>
+              <p>আপনার গুরুত্বপূর্ণ ডেটা নিয়মিত ব্যাকআপ নিন। ক্লাউড স্টোরেজ ও বাহ্যিক হার্ড ড্রাইভ—উভয়ে ব্যাকআপ রাখুন।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="section-header text-start mb-4">
+          <span class="section-tag">🔧 সেরা নিরাপত্তা সরঞ্জাম</span>
+          <h2>Top Security Tools</h2>
+          <div class="section-divider" style="margin: 1rem 0;"></div>
+        </div>
+        <div class="row g-3">
+          <!-- Tools -->
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">🔐</span>
+              <h5>Bitwarden</h5>
+              <p>ফ্রি ও ওপেন-সোর্স পাসওয়ার্ড ম্যানেজার। আপনার সকল পাসওয়ার্ড নিরাপদে সংরক্ষণ করুন এবং শক্তিশালী পাসওয়ার্ড তৈরি করুন।</p>
+              <span class="tool-badge">বিনামূল্যে</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">🛡️</span>
+              <h5>Malwarebytes</h5>
+              <p>উন্নত ম্যালওয়্যার স্ক্যানার যা আপনার ডিভাইস থেকে ভাইরাস, স্পাইওয়্যার ও র‍্যানসমওয়্যার সনাক্ত ও অপসারণ করে।</p>
+              <span class="tool-badge">ফ্রি ভার্সন আছে</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">🌐</span>
+              <h5>ProtonVPN</h5>
+              <p>সুইজারল্যান্ড-ভিত্তিক নিরাপদ VPN সেবা। পাবলিক নেটওয়ার্কে আপনার ইন্টারনেট সংযোগ এনক্রিপ্ট করুন।</p>
+              <span class="tool-badge">বিনামূল্যে</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">✉️</span>
+              <h5>ProtonMail</h5>
+              <p>এন্ড-টু-এন্ড এনক্রিপ্টেড ইমেইল সেবা। আপনার ব্যক্তিগত ও ব্যবসায়িক যোগাযোগ সম্পূর্ণ নিরাপদ রাখুন।</p>
+              <span class="tool-badge">বিনামূল্যে</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">🔍</span>
+              <h5>VirusTotal</h5>
+              <p>সন্দেহজনক ফাইল বা লিঙ্ক ৭০+ অ্যান্টিভাইরাস দিয়ে স্ক্যান করুন। যেকোনো ফাইল ডাউনলোডের আগে এটি পরীক্ষা করুন।</p>
+              <span class="tool-badge">বিনামূল্যে</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="tool-card">
+              <span class="tool-icon">🔑</span>
+              <h5>Google Authenticator</h5>
+              <p>Two-Factor Authentication এর জন্য সেরা অ্যাপ। আপনার অ্যাকাউন্টে অতিরিক্ত নিরাপত্তার স্তর যোগ করুন।</p>
+              <span class="tool-badge">বিনামূল্যে</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA SECTION ═══ -->
+<section class="cta-section section-bg">
+  <div class="container">
+    <div class="cta-box reveal">
+      <span class="section-tag">🚨 জরুরি সাহায্য</span>
+      <h2>সাইবার আক্রমণের শিকার হয়েছেন?</h2>
+      <p>ঘাবড়াবেন না। আমাদের বিশেষজ্ঞ দল ২৪/৭ আপনার পাশে আছে। এখনই রিপোর্ট করুন এবং দ্রুত সহায়তা পান।</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="report.html" class="btn btn-primary-glow btn-lg">
+          <i class="bi bi-exclamation-triangle me-2"></i>ঘটনা রিপোর্ট করুন
+        </a>
+        <a href="recovery.html" class="btn btn-outline-glow btn-lg">
+          <i class="bi bi-arrow-clockwise me-2"></i>রিকভারি গাইড দেখুন
+        </a>
+      </div>
+      <div class="row g-3 mt-4 text-center">
+        <div class="col-sm-4">
+          <div style="color: var(--text-muted); font-size: 0.9rem;"><i class="bi bi-telephone-fill text-primary me-2"></i>জাতীয় সাইবার হেল্পলাইন: <strong style="color:var(--primary)">১৯৩০</strong></div>
+        </div>
+        <div class="col-sm-4">
+          <div style="color: var(--text-muted); font-size: 0.9rem;"><i class="bi bi-envelope-fill text-primary me-2"></i><strong style="color:var(--primary)">cybercrime@police.gov.bd</strong></div>
+        </div>
+        <div class="col-sm-4">
+          <div style="color: var(--text-muted); font-size: 0.9rem;"><i class="bi bi-clock-fill text-primary me-2"></i>সার্বক্ষণিক সেবা: <strong style="color:var(--primary)">২৪/৭</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><i class="bi bi-shield-fill-check me-2"></i>CyberShield</div>
+        <p class="footer-desc">
+          বাংলাদেশের সর্ববৃহৎ সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম। আমরা মানুষকে ডিজিটাল হুমকি থেকে সুরক্ষিত রাখতে প্রতিশ্রুতিবদ্ধ।
+        </p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="#" style="color: var(--text-muted); font-size: 1.3rem; transition: color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color=''"><i class="bi bi-facebook"></i></a>
+          <a href="#" style="color: var(--text-muted); font-size: 1.3rem; transition: color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color=''"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" style="color: var(--text-muted); font-size: 1.3rem; transition: color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color=''"><i class="bi bi-youtube"></i></a>
+          <a href="#" style="color: var(--text-muted); font-size: 1.3rem; transition: color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color=''"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">দ্রুত লিঙ্ক</div>
+        <a href="index.html" class="footer-link">হোম</a>
+        <a href="threats.html" class="footer-link">হুমকি তথ্য</a>
+        <a href="recovery.html" class="footer-link">রিকভারি গাইড</a>
+        <a href="gallery.html" class="footer-link">রিসোর্স গ্যালারি</a>
+        <a href="report.html" class="footer-link">রিপোর্ট করুন</a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="footer-title">সাইবার সম্পদ</div>
+        <a href="#" class="footer-link">ফিশিং চেকার</a>
+        <a href="#" class="footer-link">পাসওয়ার্ড পরীক্ষক</a>
+        <a href="#" class="footer-link">VPN তুলনা</a>
+        <a href="#" class="footer-link">নিরাপত্তা টুলকিট</a>
+        <a href="#" class="footer-link">সচেতনতা কোর্স</a>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-title">জরুরি যোগাযোগ</div>
+        <p class="footer-desc mb-2"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>সাইবার হেল্পলাইন: ১৯৩০</p>
+        <p class="footer-desc mb-2"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>পুলিশ: ৯৯৯</p>
+        <p class="footer-desc mb-2"><i class="bi bi-envelope me-2" style="color:var(--primary)"></i>cybercrime@police.gov.bd</p>
+        <p class="footer-desc"><i class="bi bi-globe me-2" style="color:var(--primary)"></i>www.cirt.gov.bd</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ২০২৪ CyberShield Awareness Hub | সকল অধিকার সংরক্ষিত | বাংলাদেশ সাইবার নিরাপত্তা কার্যক্রম</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counters
+  function animateCount(el, target) {
+    let count = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      count += step;
+      if (count >= target) { count = target; clearInterval(timer); }
+      el.textContent = Math.floor(count) + (el.dataset.suffix || '');
+    }, 16);
+  }
+</script>
+</body>
+</html>

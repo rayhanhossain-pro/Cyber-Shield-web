@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>রিসোর্স গ্যালারি – CyberShield</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#00d4ff;--accent:#ff6b35;--accent2:#39ff14;--bg-dark:#050c14;--bg-card:#0a1628;--text-main:#e8f4fd;--text-muted:#7a9bb5;--border:rgba(0,212,255,0.18);--danger:#ff3b5c;--warning:#ffc107;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg-dark);color:var(--text-main);font-family:'Noto Sans Bengali',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+    .navbar{background:rgba(5,12,20,0.97)!important;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;}
+    .navbar-brand{font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700;color:var(--primary)!important;letter-spacing:2px;text-shadow:0 0 20px rgba(0,212,255,0.5);}
+    .navbar-brand span{color:var(--accent);}
+    .nav-link{color:var(--text-muted)!important;font-weight:500;padding:0.5rem 1rem!important;transition:all 0.3s;position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--primary);transform:scaleX(0);transition:transform 0.3s;}
+    .nav-link:hover{color:var(--primary)!important;}.nav-link:hover::after{transform:scaleX(1);}
+    .nav-link.active{color:var(--primary)!important;}
+    .btn-nav-report{background:linear-gradient(135deg,var(--accent),#ff4500);border:none;color:#fff!important;border-radius:6px;font-weight:600;padding:0.4rem 1.2rem;transition:all 0.3s;}
+    /* HERO */
+    .page-hero{position:relative;padding:5rem 0 3rem;overflow:hidden;z-index:1;}
+    .page-tag{display:inline-block;background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);color:var(--accent);padding:0.3rem 1rem;border-radius:30px;font-size:0.8rem;font-weight:700;letter-spacing:1px;margin-bottom:1rem;}
+    .page-hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:1rem;}
+    .page-hero p{color:var(--text-muted);max-width:650px;line-height:1.8;font-size:1rem;}
+    /* STATS */
+    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;position:relative;z-index:1;}
+    .stat-box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;}
+    .stat-box .num{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:var(--primary);display:block;}
+    .stat-box .lbl{font-size:0.78rem;color:var(--text-muted);}
+    /* FILTER BAR */
+    .filter-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:2rem;position:relative;z-index:1;}
+    .filter-bar input{background:var(--bg-dark);border:1px solid var(--border);color:var(--text-main);border-radius:10px;padding:0.6rem 1rem 0.6rem 2.6rem;width:100%;font-family:'Noto Sans Bengali',sans-serif;transition:border-color 0.3s;}
+    .filter-bar input:focus{outline:none;border-color:var(--primary);}
+    .chip{padding:0.3rem 0.9rem;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:0.8rem;cursor:pointer;transition:all 0.3s;font-family:'Noto Sans Bengali',sans-serif;}
+    .chip:hover,.chip.active{background:rgba(0,212,255,0.1);border-color:var(--primary);color:var(--primary);}
+    /* GALLERY GRID */
+    .gallery-section{padding:0 0 5rem;position:relative;z-index:1;}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+    /* CARD */
+    .resource-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.4s;position:relative;}
+    .resource-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.35);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+    .resource-card.hidden{display:none;}
+    .card-thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+    .thumb-blue{background:linear-gradient(135deg,#0a1628,#0d2d52);}
+    .thumb-orange{background:linear-gradient(135deg,#1a0f06,#3d1e00);}
+    .thumb-green{background:linear-gradient(135deg,#051008,#0a2410);}
+    .thumb-red{background:linear-gradient(135deg,#140506,#3d0a10);}
+    .thumb-purple{background:linear-gradient(135deg,#0e0a1a,#1e0d3d);}
+    .thumb-teal{background:linear-gradient(135deg,#061414,#0d2f2f);}
+    .thumb-gold{background:linear-gradient(135deg,#141006,#3d2e00);}
+    .thumb-pink{background:linear-gradient(135deg,#14060e,#3d0024);}
+    .card-thumb-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,12,20,0.85) 100%);}
+    .play-btn-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;}
+    .play-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,59,92,0.9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;transition:transform 0.3s;box-shadow:0 4px 20px rgba(255,59,92,0.5);}
+    .resource-card:hover .play-btn{transform:scale(1.15);}
+    .card-body-custom{padding:1.2rem;}
+    .resource-type{display:inline-flex;align-items:center;gap:0.4rem;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.72rem;font-weight:700;margin-bottom:0.7rem;}
+    .type-infographic{background:rgba(255,107,53,0.15);color:var(--accent);border:1px solid rgba(255,107,53,0.3);}
+    .type-video{background:rgba(255,59,92,0.15);color:var(--danger);border:1px solid rgba(255,59,92,0.3);}
+    .type-poster{background:rgba(57,255,20,0.1);color:var(--accent2);border:1px solid rgba(57,255,20,0.3);}
+    .type-guide{background:rgba(0,212,255,0.1);color:var(--primary);border:1px solid rgba(0,212,255,0.3);}
+    .card-body-custom h5{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.4rem;}
+    .card-body-custom p{color:var(--text-muted);font-size:0.84rem;line-height:1.65;margin-bottom:0.9rem;}
+    .card-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;}
+    .topic-tag{display:inline-block;padding:0.2rem 0.65rem;border-radius:20px;font-size:0.72rem;background:rgba(130,80,255,0.15);color:#9d6eff;border:1px solid rgba(130,80,255,0.3);}
+    .btn-dl{background:transparent;border:1px solid var(--border);color:var(--text-muted);border-radius:8px;padding:0.3rem 0.8rem;font-size:0.78rem;cursor:pointer;transition:all 0.3s;font-family:'Noto Sans Bengali',sans-serif;}
+    .btn-dl:hover{border-color:var(--primary);color:var(--primary);background:rgba(0,212,255,0.05);}
+    /* NO RESULTS */
+    .no-results{display:none;text-align:center;padding:4rem 2rem;}
+    .no-results.show{display:block;}
+    .no-results .icon{font-size:3rem;display:block;margin-bottom:1rem;}
+    /* MODAL */
+    .modal-content{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;}
+    .modal-header{border-bottom:1px solid var(--border);}
+    .modal-footer{border-top:1px solid var(--border);}
+    .btn-close{filter:invert(1);}
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(25px);transition:all 0.6s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    /* TOAST */
+    .dl-toast{position:fixed;bottom:2rem;right:2rem;background:var(--bg-card);border:1px solid rgba(57,255,20,0.4);border-radius:10px;padding:0.8rem 1.5rem;color:var(--accent2);font-size:0.9rem;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.4s;}
+    .dl-toast.show{transform:translateY(0);opacity:1;}
+    footer{background:rgba(5,12,20,0.98);border-top:1px solid var(--border);padding:2rem 0 1rem;position:relative;z-index:1;}
+    .footer-brand{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--primary);}
+    .footer-link{display:block;color:var(--text-muted);text-decoration:none;font-size:0.88rem;padding:0.2rem 0;transition:color 0.3s;}
+    .footer-link:hover{color:var(--primary);}
+    .footer-title{color:var(--text-main);font-weight:700;margin-bottom:1rem;font-family:'Rajdhani',sans-serif;}
+    @media(max-width:576px){.stats-bar{grid-template-columns:repeat(2,1fr);}. gallery-grid {grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-shield-fill-check me-2"></i>Cyber<span>Shield</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="threats.html"><i class="bi bi-bug me-1"></i>হুমকি তথ্য</a></li>
+        <li class="nav-item"><a class="nav-link" href="recovery.html"><i class="bi bi-arrow-clockwise me-1"></i>রিকভারি গাইড</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gallery.html"><i class="bi bi-collection-play me-1"></i>রিসোর্স গ্যালারি</a></li>
+        <li class="nav-item ms-2"><a class="nav-link btn-nav-report" href="report.html"><i class="bi bi-exclamation-triangle me-1"></i>রিপোর্ট করুন</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-tag"><i class="bi bi-collection-play me-1"></i> মাল্টিমিডিয়া রিসোর্স</span>
+    <h1>সাইবার নিরাপত্তার <span style="color:var(--accent)">রিসোর্স গ্যালারি</span></h1>
+    <p>ইনফোগ্রাফিক, ভিডিও ও ডাউনলোডযোগ্য পোস্টারের মাধ্যমে সাইবার নিরাপত্তা সহজে বুঝুন এবং পরিবার ও সম্প্রদায়ে শেয়ার করুন। সকল কন্টেন্ট বাংলায় এবং বিনামূল্যে।</p>
+  </div>
+</section>
+
+<div class="container" style="position:relative;z-index:1;padding-bottom:1rem;">
+
+  <!-- STATS -->
+  <div class="stats-bar reveal">
+    <div class="stat-box"><span class="num">৪৮</span><span class="lbl">মোট রিসোর্স</span></div>
+    <div class="stat-box"><span class="num">১৮</span><span class="lbl">ইনফোগ্রাফিক</span></div>
+    <div class="stat-box"><span class="num">১৫</span><span class="lbl">ভিডিও গাইড</span></div>
+    <div class="stat-box"><span class="num">১৫</span><span class="lbl">ডাউনলোড পোস্টার</span></div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar reveal">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;display:block;"><i class="bi bi-search me-1"></i> রিসোর্স খুঁজুন</label>
+        <div style="position:relative;">
+          <i class="bi bi-search" style="position:absolute;left:0.8rem;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+          <input type="text" id="searchInput" placeholder="যেমন: ফিশিং, পাসওয়ার্ড..." oninput="applyFilters()" style="padding-left:2.4rem;"/>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;">বিষয় অনুযায়ী ফিল্টার</div>
+        <div class="d-flex flex-wrap gap-2" id="topicChips">
+          <button class="chip active" onclick="setFilter('topic','all',this)">সকল</button>
+          <button class="chip" onclick="setFilter('topic','social-media',this)">সোশ্যাল মিডিয়া</button>
+          <button class="chip" onclick="setFilter('topic','banking',this)">ব্যাংকিং</button>
+          <button class="chip" onclick="setFilter('topic','kids',this)">শিশু নিরাপত্তা</button>
+          <button class="chip" onclick="setFilter('topic','privacy',this)">প্রাইভেসি</button>
+          <button class="chip" onclick="setFilter('topic','password',this)">পাসওয়ার্ড</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;">ধরন অনুযায়ী ফিল্টার</div>
+        <div class="d-flex flex-wrap gap-2" id="typeChips">
+          <button class="chip active" onclick="setFilter('type','all',this)">সকল</button>
+          <button class="chip" onclick="setFilter('type','infographic',this)">ইনফোগ্রাফিক</button>
+          <button class="chip" onclick="setFilter('type','video',this)">ভিডিও</button>
+          <button class="chip" onclick="setFilter('type','poster',this)">পোস্টার</button>
+          <button class="chip" onclick="setFilter('type','guide',this)">গাইড</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2" style="font-size:0.82rem;color:var(--text-muted);"><span id="resultCount">১৬টি রিসোর্স পাওয়া গেছে</span></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery-section">
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Card 1 -->
+      <div class="resource-card reveal" data-type="infographic" data-topic="social-media" data-title="ফেসবুক প্রাইভেসি সেটিংস">
+        <div class="card-thumb thumb-blue"><span>📱</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-infographic"><i class="bi bi-image"></i> ইনফোগ্রাফিক</span>
+          <h5>ফেসবুক প্রাইভেসি সেটিংস গাইড</h5>
+          <p>আপনার ফেসবুক অ্যাকাউন্টকে সুরক্ষিত রাখুন। কে দেখবে, কে বন্ধু হবে—সব নিয়ন্ত্রণ করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">সোশ্যাল মিডিয়া</span>
+            <button class="btn-dl" onclick="triggerDownload('ফেসবুক প্রাইভেসি গাইড')"><i class="bi bi-download me-1"></i>ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="resource-card reveal" data-type="video" data-topic="password" data-title="শক্তিশালী পাসওয়ার্ড তৈরি">
+        <div class="card-thumb thumb-orange" style="position:relative;">
+          <span>🔐</span>
+          <div class="card-thumb-overlay"></div>
+          <div class="play-btn-wrap"><div class="play-btn"><i class="bi bi-play-fill"></i></div></div>
+        </div>
+        <div class="card-body-custom">
+          <span class="resource-type type-video"><i class="bi bi-play-circle"></i> ভিডিও</span>
+          <h5>শক্তিশালী পাসওয়ার্ড তৈরির নিয়ম</h5>
+          <p>৮ মিনিটের এই ভিডিওতে শিখুন কীভাবে একটি শক্তিশালী ও মনে রাখার মতো পাসওয়ার্ড তৈরি করতে হয়।</p>
+          <div class="card-meta">
+            <span class="topic-tag">পাসওয়ার্ড</span>
+            <button class="btn-dl" onclick="openVideo('পাসওয়ার্ড ভিডিও')"><i class="bi bi-play me-1"></i>দেখুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="resource-card reveal" data-type="poster" data-topic="kids" data-title="শিশু অনলাইন নিরাপত্তা পোস্টার">
+        <div class="card-thumb thumb-green"><span>👦</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-poster"><i class="bi bi-file-image"></i> পোস্টার</span>
+          <h5>শিশুদের অনলাইন নিরাপত্তা পোস্টার</h5>
+          <p>স্কুল ও বাড়িতে লাগানোর জন্য উচ্চ-রেজোলিউশন পোস্টার। শিশুদের অনলাইন ঝুঁকি সম্পর্কে সচেতন করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">শিশু নিরাপত্তা</span>
+            <button class="btn-dl" onclick="triggerDownload('শিশু নিরাপত্তা পোস্টার')"><i class="bi bi-download me-1"></i>ডাউনলোড (A3)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="resource-card reveal" data-type="infographic" data-topic="banking" data-title="বিকাশ নিরাপত্তা টিপস">
+        <div class="card-thumb thumb-orange"><span>💳</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-infographic"><i class="bi bi-image"></i> ইনফোগ্রাফিক</span>
+          <h5>মোবাইল ব্যাংকিং নিরাপত্তা টিপস</h5>
+          <p>bKash, Nagad ও মোবাইল ব্যাংকিং নিরাপদে ব্যবহারের ১০টি গুরুত্বপূর্ণ নিয়ম।</p>
+          <div class="card-meta">
+            <span class="topic-tag">ব্যাংকিং</span>
+            <button class="btn-dl" onclick="triggerDownload('মোবাইল ব্যাংকিং ইনফোগ্রাফিক')"><i class="bi bi-download me-1"></i>ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="resource-card reveal" data-type="video" data-topic="privacy" data-title="VPN কি এবং কেন ব্যবহার করবেন">
+        <div class="card-thumb thumb-purple" style="position:relative;">
+          <span>🌐</span>
+          <div class="card-thumb-overlay"></div>
+          <div class="play-btn-wrap"><div class="play-btn"><i class="bi bi-play-fill"></i></div></div>
+        </div>
+        <div class="card-body-custom">
+          <span class="resource-type type-video"><i class="bi bi-play-circle"></i> ভিডিও</span>
+          <h5>VPN কি এবং কেন ব্যবহার করবেন?</h5>
+          <p>সহজ ভাষায় VPN কীভাবে কাজ করে এবং কেন এটি আপনার অনলাইন প্রাইভেসির জন্য দরকারি তা জানুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">প্রাইভেসি</span>
+            <button class="btn-dl" onclick="openVideo('VPN ব্যাখ্যা ভিডিও')"><i class="bi bi-play me-1"></i>দেখুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="resource-card reveal" data-type="poster" data-topic="social-media" data-title="ফিশিং চেনার উপায় পোস্টার">
+        <div class="card-thumb thumb-red"><span>🎣</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-poster"><i class="bi bi-file-image"></i> পোস্টার</span>
+          <h5>ফিশিং আক্রমণ চেনার পোস্টার</h5>
+          <p>দৃষ্টিনন্দন পোস্টার যা ফিশিং ইমেইল ও বার্তা চেনার ৬টি লক্ষণ চিত্রের মাধ্যমে দেখায়।</p>
+          <div class="card-meta">
+            <span class="topic-tag">সোশ্যাল মিডিয়া</span>
+            <button class="btn-dl" onclick="triggerDownload('ফিশিং পোস্টার')"><i class="bi bi-download me-1"></i>ডাউনলোড (A2)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="resource-card reveal" data-type="guide" data-topic="password" data-title="পাসওয়ার্ড ম্যানেজার গাইড">
+        <div class="card-thumb thumb-teal"><span>🗝️</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-guide"><i class="bi bi-file-text"></i> গাইড</span>
+          <h5>পাসওয়ার্ড ম্যানেজার ব্যবহারের গাইড</h5>
+          <p>Bitwarden ও Google Password Manager ব্যবহার করে নিরাপদে পাসওয়ার্ড সংরক্ষণ ও পরিচালনা করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">পাসওয়ার্ড</span>
+            <button class="btn-dl" onclick="triggerDownload('পাসওয়ার্ড ম্যানেজার গাইড PDF')"><i class="bi bi-file-pdf me-1"></i>PDF ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="resource-card reveal" data-type="video" data-topic="kids" data-title="শিশুদের সাইবার নিরাপত্তা ভিডিও">
+        <div class="card-thumb thumb-green" style="position:relative;">
+          <span>🎓</span>
+          <div class="card-thumb-overlay"></div>
+          <div class="play-btn-wrap"><div class="play-btn"><i class="bi bi-play-fill"></i></div></div>
+        </div>
+        <div class="card-body-custom">
+          <span class="resource-type type-video"><i class="bi bi-play-circle"></i> ভিডিও</span>
+          <h5>শিশুদের জন্য ইন্টারনেট নিরাপত্তা</h5>
+          <p>অ্যানিমেশন ভিডিও যা শিশুদের অনলাইনে অপরিচিতদের থেকে সতর্ক থাকতে শেখায়।</p>
+          <div class="card-meta">
+            <span class="topic-tag">শিশু নিরাপত্তা</span>
+            <button class="btn-dl" onclick="openVideo('শিশু নিরাপত্তা ভিডিও')"><i class="bi bi-play me-1"></i>দেখুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="resource-card reveal" data-type="infographic" data-topic="privacy" data-title="টু-ফ্যাক্টর অথেনটিকেশন">
+        <div class="card-thumb thumb-purple"><span>🛡️</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-infographic"><i class="bi bi-image"></i> ইনফোগ্রাফিক</span>
+          <h5>টু-ফ্যাক্টর অথেনটিকেশন (2FA) গাইড</h5>
+          <p>2FA কী, কীভাবে চালু করবেন এবং কোন অ্যাপে কীভাবে সেট আপ করবেন—ধাপে ধাপে ছবির মাধ্যমে।</p>
+          <div class="card-meta">
+            <span class="topic-tag">প্রাইভেসি</span>
+            <button class="btn-dl" onclick="triggerDownload('2FA ইনফোগ্রাফিক')"><i class="bi bi-download me-1"></i>ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="resource-card reveal" data-type="poster" data-topic="banking" data-title="ব্যাংক স্ক্যাম সতর্কতা পোস্টার">
+        <div class="card-thumb thumb-gold"><span>🏦</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-poster"><i class="bi bi-file-image"></i> পোস্টার</span>
+          <h5>ব্যাংক স্ক্যাম সতর্কতা পোস্টার</h5>
+          <p>ব্যাংক শাখায় লাগানোর জন্য ডিজাইন করা পোস্টার। সাধারণ মানুষকে ব্যাংকিং প্রতারণা থেকে সতর্ক করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">ব্যাংকিং</span>
+            <button class="btn-dl" onclick="triggerDownload('ব্যাংক স্ক্যাম পোস্টার')"><i class="bi bi-download me-1"></i>ডাউনলোড (A3)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="resource-card reveal" data-type="video" data-topic="social-media" data-title="ইনস্টাগ্রাম নিরাপদ ব্যবহার">
+        <div class="card-thumb thumb-pink" style="position:relative;">
+          <span>📸</span>
+          <div class="card-thumb-overlay"></div>
+          <div class="play-btn-wrap"><div class="play-btn"><i class="bi bi-play-fill"></i></div></div>
+        </div>
+        <div class="card-body-custom">
+          <span class="resource-type type-video"><i class="bi bi-play-circle"></i> ভিডিও</span>
+          <h5>ইনস্টাগ্রাম নিরাপদে ব্যবহার করুন</h5>
+          <p>Instagram প্রাইভেসি সেটিংস, অপরিচিত ফলোয়ার ব্লক ও স্প্যাম অ্যাকাউন্ট সনাক্ত করার উপায়।</p>
+          <div class="card-meta">
+            <span class="topic-tag">সোশ্যাল মিডিয়া</span>
+            <button class="btn-dl" onclick="openVideo('ইনস্টাগ্রাম নিরাপত্তা ভিডিও')"><i class="bi bi-play me-1"></i>দেখুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="resource-card reveal" data-type="guide" data-topic="kids" data-title="অভিভাবকদের জন্য ইন্টারনেট গাইড">
+        <div class="card-thumb thumb-teal"><span>👨‍👩‍👧</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-guide"><i class="bi bi-file-text"></i> গাইড</span>
+          <h5>অভিভাবকদের জন্য ইন্টারনেট নিরাপত্তা</h5>
+          <p>আপনার সন্তানকে অনলাইন বিপদ থেকে রক্ষা করুন। Parental Control সেটআপ ও সুরক্ষিত ব্রাউজিং নিশ্চিত করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">শিশু নিরাপত্তা</span>
+            <button class="btn-dl" onclick="triggerDownload('অভিভাবক গাইড PDF')"><i class="bi bi-file-pdf me-1"></i>PDF ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 13 -->
+      <div class="resource-card reveal" data-type="infographic" data-topic="privacy" data-title="এনক্রিপশন কী ও কীভাবে কাজ করে">
+        <div class="card-thumb thumb-blue"><span>🔒</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-infographic"><i class="bi bi-image"></i> ইনফোগ্রাফিক</span>
+          <h5>এনক্রিপশন সহজে বুঝুন</h5>
+          <p>End-to-End Encryption কী, WhatsApp ও Signal কীভাবে আপনার বার্তা সুরক্ষিত রাখে তা সহজ ভাষায়।</p>
+          <div class="card-meta">
+            <span class="topic-tag">প্রাইভেসি</span>
+            <button class="btn-dl" onclick="triggerDownload('এনক্রিপশন ইনফোগ্রাফিক')"><i class="bi bi-download me-1"></i>ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 14 -->
+      <div class="resource-card reveal" data-type="poster" data-topic="kids" data-title="স্কুলের জন্য সাইবার নিরাপত্তা পোস্টার">
+        <div class="card-thumb thumb-green"><span>🏫</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-poster"><i class="bi bi-file-image"></i> পোস্টার</span>
+          <h5>স্কুলের জন্য সাইবার নিরাপত্তা পোস্টার সেট</h5>
+          <p>৫টি পোস্টারের সেট যা স্কুলের বিভিন্ন স্থানে লাগিয়ে শিক্ষার্থীদের সচেতন করা যাবে।</p>
+          <div class="card-meta">
+            <span class="topic-tag">শিশু নিরাপত্তা</span>
+            <button class="btn-dl" onclick="triggerDownload('স্কুল পোস্টার সেট')"><i class="bi bi-download me-1"></i>ZIP ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 15 -->
+      <div class="resource-card reveal" data-type="video" data-topic="banking" data-title="ব্যাংকিং ফ্রড থেকে বাঁচুন">
+        <div class="card-thumb thumb-gold" style="position:relative;">
+          <span>💰</span>
+          <div class="card-thumb-overlay"></div>
+          <div class="play-btn-wrap"><div class="play-btn"><i class="bi bi-play-fill"></i></div></div>
+        </div>
+        <div class="card-body-custom">
+          <span class="resource-type type-video"><i class="bi bi-play-circle"></i> ভিডিও</span>
+          <h5>অনলাইন ব্যাংকিং প্রতারণা থেকে বাঁচুন</h5>
+          <p>বাস্তব ঘটনার উপর ভিত্তি করে তৈরি ভিডিও যা দেখাবে কীভাবে সাইবার অপরাধীরা ব্যাংকিং তথ্য চুরি করে।</p>
+          <div class="card-meta">
+            <span class="topic-tag">ব্যাংকিং</span>
+            <button class="btn-dl" onclick="openVideo('ব্যাংকিং ফ্রড ভিডিও')"><i class="bi bi-play me-1"></i>দেখুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 16 -->
+      <div class="resource-card reveal" data-type="guide" data-topic="privacy" data-title="ব্রাউজার প্রাইভেসি সেটিংস গাইড">
+        <div class="card-thumb thumb-blue"><span>🌍</span><div class="card-thumb-overlay"></div></div>
+        <div class="card-body-custom">
+          <span class="resource-type type-guide"><i class="bi bi-file-text"></i> গাইড</span>
+          <h5>ব্রাউজার প্রাইভেসি সেটিংস গাইড</h5>
+          <p>Chrome, Firefox ও Edge ব্রাউজারের প্রাইভেসি সেটিংস অপ্টিমাইজ করুন এবং ট্র্যাকিং বন্ধ করুন।</p>
+          <div class="card-meta">
+            <span class="topic-tag">প্রাইভেসি</span>
+            <button class="btn-dl" onclick="triggerDownload('ব্রাউজার প্রাইভেসি গাইড PDF')"><i class="bi bi-file-pdf me-1"></i>PDF ডাউনলোড</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+
+    <!-- NO RESULTS -->
+    <div class="no-results" id="noResults">
+      <span class="icon">🔍</span>
+      <p style="color:var(--text-muted);font-size:1rem;">কোনো রিসোর্স পাওয়া যায়নি। অন্য কীওয়ার্ড বা ফিল্টার চেষ্টা করুন।</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal fade" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="font-family:'Rajdhani',sans-serif;color:var(--primary);" id="videoModalTitle">ভিডিও</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div style="aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;border-radius:0 0 16px 16px;">
+          <div style="text-align:center;color:var(--text-muted);">
+            <div style="font-size:3rem;margin-bottom:1rem;">🎬</div>
+            <p>ভিডিও কন্টেন্ট এখানে লোড হবে</p>
+            <p style="font-size:0.8rem;">Demo Mode – বাস্তব ডেপ্লয়মেন্টে YouTube embed যুক্ত হবে</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOWNLOAD TOAST -->
+<div class="dl-toast" id="dlToast"><i class="bi bi-check-circle-fill me-2"></i><span id="dlToastText">ডাউনলোড শুরু হয়েছে!</span></div>
+
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-3">
+      <div class="col-md-4">
+        <div class="footer-brand"><i class="bi bi-shield-fill-check me-2"></i>CyberShield</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem;">বাংলাদেশের সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম।</p>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">দ্রুত লিঙ্ক</div>
+        <a href="index.html" class="footer-link">হোম</a>
+        <a href="threats.html" class="footer-link">হুমকি তথ্য</a>
+        <a href="recovery.html" class="footer-link">রিকভারি গাইড</a>
+        <a href="report.html" class="footer-link">রিপোর্ট করুন</a>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">যোগাযোগ</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>সাইবার হেল্পলাইন: ১৯৩০</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;"><i class="bi bi-envelope me-2" style="color:var(--primary)"></i>cybercrime@police.gov.bd</p>
+      </div>
+    </div>
+    <div class="footer-bottom border-top pt-3" style="border-color:var(--border)!important;">© ২০২৪ CyberShield | সকল অধিকার সংরক্ষিত</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*60); });
+  },{threshold:0.05});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  let currentTopic = 'all';
+  let currentType = 'all';
+
+  function setFilter(filterType, value, btn) {
+    const groupId = filterType === 'topic' ? 'topicChips' : 'typeChips';
+    document.querySelectorAll('#' + groupId + ' .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    if(filterType === 'topic') currentTopic = value;
+    else currentType = value;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.resource-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const topicMatch = currentTopic === 'all' || card.dataset.topic === currentTopic;
+      const typeMatch = currentType === 'all' || card.dataset.type === currentType;
+      const textMatch = card.dataset.title.toLowerCase().includes(search) || search === '';
+      if(topicMatch && typeMatch && textMatch) {
+        card.classList.remove('hidden'); visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('resultCount').textContent = visible + 'টি রিসোর্স পাওয়া গেছে';
+    document.getElementById('noResults').classList.toggle('show', visible === 0);
+  }
+
+  function triggerDownload(name) {
+    const toast = document.getElementById('dlToast');
+    document.getElementById('dlToastText').textContent = '"' + name + '" ডাউনলোড শুরু হয়েছে!';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function openVideo(title) {
+    document.getElementById('videoModalTitle').textContent = title;
+    new bootstrap.Modal(document.getElementById('videoModal')).show();
+  }
+</script>
+</body>
+</html>

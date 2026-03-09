@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="সাইবারশিল্ড রিকভারি গাইড - হ্যাক হওয়া অ্যাকাউন্ট পুনরুদ্ধার, ডিভাইস রিসেট এবং কর্তৃপক্ষকে রিপোর্ট করার সম্পূর্ণ নির্দেশিকা।"/>
+  <title>রিকভারি গাইড – CyberShield</title>
+
+  <!-- Schema.org HowTo Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "হ্যাক হওয়া অ্যাকাউন্ট পুনরুদ্ধার করার উপায়",
+    "description": "সাইবার আক্রমণের শিকার হলে ধাপে ধাপে অ্যাকাউন্ট পুনরুদ্ধারের নির্দেশিকা।",
+    "step": [
+      { "@type": "HowToStep", "name": "পাসওয়ার্ড পরিবর্তন করুন", "text": "অবিলম্বে আপনার পাসওয়ার্ড পরিবর্তন করুন।" },
+      { "@type": "HowToStep", "name": "2FA চালু করুন", "text": "Two-Factor Authentication সক্রিয় করুন।" },
+      { "@type": "HowToStep", "name": "ডিভাইস স্ক্যান করুন", "text": "অ্যান্টিভাইরাস দিয়ে সম্পূর্ণ স্ক্যান করুন।" }
+    ]
+  }
+  </script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --primary: #00d4ff;
+      --primary-dark: #0099bb;
+      --accent: #ff6b35;
+      --accent2: #39ff14;
+      --bg-dark: #050c14;
+      --bg-card: #0a1628;
+      --text-main: #e8f4fd;
+      --text-muted: #7a9bb5;
+      --border: rgba(0,212,255,0.18);
+      --danger: #ff3b5c;
+      --warning: #ffc107;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none; z-index: 0;
+    }
+    .navbar { background: rgba(5,12,20,0.97) !important; backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+    .navbar-brand { font-family: 'Rajdhani', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--primary) !important; letter-spacing: 2px; text-shadow: 0 0 20px rgba(0,212,255,0.5); }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link { color: var(--text-muted) !important; font-weight: 500; padding: 0.5rem 1rem !important; transition: all 0.3s; position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--primary); transform: scaleX(0); transition: transform 0.3s; }
+    .nav-link:hover { color: var(--primary) !important; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link.active { color: var(--primary) !important; }
+    .btn-nav-report { background: linear-gradient(135deg, var(--accent), #ff4500); border: none; color: #fff !important; border-radius: 6px; font-weight: 600; padding: 0.4rem 1.2rem; transition: all 0.3s; }
+    .btn-nav-report:hover { transform: translateY(-2px); }
+
+    /* PAGE HERO */
+    .page-hero { position: relative; padding: 5rem 0 3rem; overflow: hidden; z-index: 1; }
+    .page-hero-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(57,255,20,0.08) 0%, transparent 70%); top: -100px; right: -50px; pointer-events: none; }
+    .page-tag { display: inline-block; background: rgba(57,255,20,0.1); border: 1px solid rgba(57,255,20,0.3); color: var(--accent2); padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1rem; }
+    .page-hero h1 { font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 1rem; }
+    .page-hero p { color: var(--text-muted); max-width: 650px; line-height: 1.8; font-size: 1rem; }
+
+    /* GUIDE TABS */
+    .guide-tabs { position: relative; z-index: 1; padding: 0 0 1rem; }
+    .guide-tab-nav {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem; margin-bottom: 2rem;
+    }
+    .guide-tab-btn {
+      flex: 1; min-width: 180px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-muted); border-radius: 10px;
+      padding: 1rem 1.5rem; cursor: pointer;
+      transition: all 0.3s; text-align: left;
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+    .guide-tab-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(0,212,255,0.05); }
+    .guide-tab-btn.active { background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,212,255,0.05)); border-color: var(--primary); color: var(--primary); }
+    .guide-tab-btn .tab-icon { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
+    .guide-tab-btn .tab-title { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; display: block; }
+    .guide-tab-btn .tab-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* GUIDE PANELS */
+    .guide-panel { display: none; }
+    .guide-panel.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* GUIDE CARD */
+    .guide-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .guide-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+    .guide-card h3 {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 0.5rem; color: var(--text-main);
+    }
+    .guide-card .guide-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 1.5rem; }
+
+    /* PRIORITY BADGE */
+    .priority-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .priority-urgent { background: rgba(255,59,92,0.15); color: var(--danger); border: 1px solid rgba(255,59,92,0.3); }
+    .priority-important { background: rgba(255,193,7,0.15); color: var(--warning); border: 1px solid rgba(255,193,7,0.3); }
+    .priority-normal { background: rgba(0,212,255,0.1); color: var(--primary); border: 1px solid rgba(0,212,255,0.3); }
+
+    /* STEPS LIST */
+    .steps-container { display: flex; flex-direction: column; gap: 0; }
+    .step-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.2rem; border-bottom: 1px solid rgba(0,212,255,0.07);
+      transition: all 0.3s;
+    }
+    .step-card:last-child { border-bottom: none; }
+    .step-card:hover { background: rgba(0,212,255,0.03); border-radius: 10px; }
+    .step-num-circle {
+      min-width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; color: #000;
+      flex-shrink: 0;
+    }
+    .step-content h6 { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step-content p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; margin: 0; }
+    .step-tip {
+      display: inline-block; margin-top: 0.5rem;
+      background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 6px; padding: 0.3rem 0.7rem;
+      font-size: 0.8rem; color: var(--primary);
+    }
+
+    /* INTERACTIVE CHECKLIST */
+    .checklist-title {
+      font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--text-main); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .checklist-progress { margin-bottom: 1rem; }
+    .progress-bar-custom {
+      height: 8px; background: rgba(255,255,255,0.05);
+      border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent2)); border-radius: 4px; transition: width 0.5s ease; }
+    .progress-text { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+    .checklist-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 0.8rem; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 0.6rem; cursor: pointer; transition: all 0.3s;
+      user-select: none;
+    }
+    .checklist-item:hover { border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.03); }
+    .checklist-item.done {
+      background: rgba(57,255,20,0.06);
+      border-color: rgba(57,255,20,0.3);
+    }
+    .check-box {
+      min-width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid var(--border); display: flex;
+      align-items: center; justify-content: center;
+      transition: all 0.3s; flex-shrink: 0; margin-top: 2px;
+    }
+    .checklist-item.done .check-box {
+      background: var(--accent2); border-color: var(--accent2);
+    }
+    .check-icon { display: none; color: #000; font-size: 0.7rem; font-weight: 900; }
+    .checklist-item.done .check-icon { display: block; }
+    .check-text { font-size: 0.9rem; line-height: 1.65; }
+    .checklist-item.done .check-text { color: var(--text-muted); text-decoration: line-through; }
+
+    /* WARNING BOX */
+    .warning-box {
+      background: rgba(255,59,92,0.07); border: 1px solid rgba(255,59,92,0.25);
+      border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+      display: flex; gap: 0.8rem; align-items: flex-start;
+    }
+    .warning-box .w-icon { color: var(--danger); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .warning-box p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; margin: 0; }
+    .warning-box strong { color: var(--danger); }
+
+    /* INFO BOX */
+    .info-box {
+      background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+      display: flex; gap: 0.8rem; align-items: flex-start;
+    }
+    .info-box .i-icon { color: var(--primary); font-size: 1.2rem; flex-shrink: 0; }
+    .info-box p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; margin: 0; }
+
+    /* SUCCESS COMPLETE */
+    .guide-complete {
+      text-align: center; padding: 2rem;
+      background: rgba(57,255,20,0.06); border: 1px solid rgba(57,255,20,0.2);
+      border-radius: 12px; display: none;
+    }
+    .guide-complete.show { display: block; }
+    .guide-complete .complete-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .guide-complete h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; color: var(--accent2); margin-bottom: 0.5rem; }
+    .guide-complete p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(25px); transition: all 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer { background: rgba(5,12,20,0.98); border-top: 1px solid var(--border); padding: 2rem 0 1rem; position: relative; z-index: 1; }
+    .footer-bottom { text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .footer-brand { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+    .footer-link { display: block; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; padding: 0.2rem 0; transition: color 0.3s; }
+    .footer-link:hover { color: var(--primary); }
+    .footer-title { color: var(--text-main); font-weight: 700; margin-bottom: 1rem; font-family: 'Rajdhani', sans-serif; }
+
+    @media (max-width: 768px) {
+      .guide-tab-btn { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-shield-fill-check me-2"></i>Cyber<span>Shield</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="threats.html"><i class="bi bi-bug me-1"></i>হুমকি তথ্য</a></li>
+        <li class="nav-item"><a class="nav-link active" href="recovery.html"><i class="bi bi-arrow-clockwise me-1"></i>রিকভারি গাইড</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-collection-play me-1"></i>রিসোর্স গ্যালারি</a></li>
+        <li class="nav-item ms-2"><a class="nav-link btn-nav-report" href="report.html"><i class="bi bi-exclamation-triangle me-1"></i>রিপোর্ট করুন</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="container">
+    <span class="page-tag"><i class="bi bi-arrow-clockwise me-1"></i> রিকভারি গাইড</span>
+    <h1>সাইবার আক্রমণ থেকে <span style="color:var(--accent2)">পুনরুদ্ধার করুন</span></h1>
+    <p>
+      আক্রমণের শিকার হয়েছেন? ঘাবড়াবেন না। আমাদের ধাপে ধাপে গাইড অনুসরণ করুন এবং ইন্টারেক্টিভ চেকলিস্টের সাহায্যে আপনার অ্যাকাউন্ট ও ডিভাইস দ্রুত পুনরুদ্ধার করুন।
+    </p>
+    <div class="warning-box mt-3" style="max-width: 600px;">
+      <i class="bi bi-exclamation-triangle-fill w-icon"></i>
+      <p><strong>জরুরি সতর্কতা:</strong> আক্রান্ত হওয়ার সাথে সাথেই ডিভাইসটি ইন্টারনেট থেকে বিচ্ছিন্ন করুন এবং নিচের ধাপগুলো অনুসরণ শুরু করুন।</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE SECTION -->
+<section style="padding: 0 0 5rem; position: relative; z-index: 1;">
+  <div class="container">
+
+    <!-- TAB NAVIGATION -->
+    <div class="guide-tab-nav reveal">
+      <button class="guide-tab-btn active" onclick="showGuide('account', this)">
+        <span class="tab-icon">🔑</span>
+        <span class="tab-title">হ্যাক হওয়া অ্যাকাউন্ট</span>
+        <span class="tab-sub">পুনরুদ্ধার করুন</span>
+      </button>
+      <button class="guide-tab-btn" onclick="showGuide('device', this)">
+        <span class="tab-icon">📱</span>
+        <span class="tab-title">ডিভাইস রিসেট</span>
+        <span class="tab-sub">নিরাপদে ফ্যাক্টরি রিসেট</span>
+      </button>
+      <button class="guide-tab-btn" onclick="showGuide('report', this)">
+        <span class="tab-icon">🏛️</span>
+        <span class="tab-title">কর্তৃপক্ষকে রিপোর্ট</span>
+        <span class="tab-sub">আইনি পদক্ষেপ নিন</span>
+      </button>
+      <button class="guide-tab-btn" onclick="showGuide('banking', this)">
+        <span class="tab-icon">🏦</span>
+        <span class="tab-title">আর্থিক জালিয়াতি</span>
+        <span class="tab-sub">ব্যাংক ও বিকাশ রিকভারি</span>
+      </button>
+    </div>
+
+    <!-- ══ GUIDE PANEL 1: ACCOUNT RECOVERY ══ -->
+    <div class="guide-panel active" id="panel-account">
+
+      <!-- Emergency Steps -->
+      <div class="guide-card reveal">
+        <span class="priority-badge priority-urgent"><i class="bi bi-lightning-fill"></i> জরুরি পদক্ষেপ (প্রথম ৩০ মিনিট)</span>
+        <h3>অ্যাকাউন্ট হ্যাক হলে তাৎক্ষণিক করণীয়</h3>
+        <p class="guide-desc">
+          অ্যাকাউন্ট হ্যাকের সন্দেহ হলে প্রতিটি মিনিট মূল্যবান। নিচের ধাপগুলো যত দ্রুত সম্ভব অনুসরণ করুন।
+        </p>
+        <div class="warning-box">
+          <i class="bi bi-exclamation-octagon-fill w-icon"></i>
+          <p><strong>সতর্কতা:</strong> পুনরুদ্ধার প্রক্রিয়া শুরুর আগে আক্রান্ত ডিভাইসটি সুরক্ষিত নেটওয়ার্কে (মোবাইল ডেটা ব্যবহার করুন) অথবা অন্য ডিভাইস থেকে কাজ করুন।</p>
+        </div>
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-num-circle">১</div>
+            <div class="step-content">
+              <h6>পাসওয়ার্ড পরিবর্তন করুন</h6>
+              <p>প্ল্যাটফর্মের "Forgot Password" বা "অ্যাকাউন্ট পুনরুদ্ধার" অপশন ব্যবহার করে অবিলম্বে পাসওয়ার্ড পরিবর্তন করুন। নতুন পাসওয়ার্ড কমপক্ষে ১২ অক্ষরের এবং আগের থেকে সম্পূর্ণ আলাদা হওয়া চাই।</p>
+              <span class="step-tip"><i class="bi bi-lightbulb me-1"></i> টিপ: Bitwarden বা Google Password Manager ব্যবহার করুন</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">২</div>
+            <div class="step-content">
+              <h6>সংযুক্ত ডিভাইস লগআউট করুন</h6>
+              <p>সকল প্ল্যাটফর্মে "সক্রিয় সেশন" বা "লগইন করা ডিভাইস" বিভাগে গিয়ে সব অপরিচিত ডিভাইস থেকে লগআউট করুন। Google, Facebook, Gmail-এ এই সুবিধা আছে।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৩</div>
+            <div class="step-content">
+              <h6>Two-Factor Authentication (2FA) চালু করুন</h6>
+              <p>Google Authenticator বা Authy অ্যাপ ব্যবহার করে 2FA সক্রিয় করুন। এটি চালু থাকলে পাসওয়ার্ড জানলেও হ্যাকার প্রবেশ করতে পারবে না।</p>
+              <span class="step-tip"><i class="bi bi-shield-check me-1"></i> Google, Facebook, Gmail, Instagram সব জায়গায় চালু করুন</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৪</div>
+            <div class="step-content">
+              <h6>রিকভারি ইমেইল ও ফোন যাচাই করুন</h6>
+              <p>অ্যাকাউন্ট সেটিংসে গিয়ে রিকভারি ইমেইল ও ফোন নম্বর যাচাই করুন। হ্যাকার যদি এগুলো পরিবর্তন করে থাকে, তাহলে অ্যাকাউন্ট পুনরুদ্ধার ফর্ম পূরণ করুন।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৫</div>
+            <div class="step-content">
+              <h6>অ্যাকাউন্ট কার্যকলাপ পর্যালোচনা করুন</h6>
+              <p>লগইন হিস্টরি, পাঠানো বার্তা, শেয়ার করা পোস্ট—সব পর্যালোচনা করুন। হ্যাকার আপনার নামে কী করেছে তা জানুন এবং ক্ষতিকর পোস্ট মুছুন।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৬</div>
+            <div class="step-content">
+              <h6>পরিচিতদের সতর্ক করুন</h6>
+              <p>হ্যাকার আপনার নামে বন্ধু ও পরিবারের কাছে বার্তা পাঠাতে পারে। তাদের জানান যে আপনার অ্যাকাউন্ট হ্যাক হয়েছিল এবং কোনো আর্থিক অনুরোধ যেন না মানে।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform-specific Recovery -->
+      <div class="guide-card reveal">
+        <span class="priority-badge priority-important"><i class="bi bi-app"></i> প্ল্যাটফর্ম অনুযায়ী রিকভারি</span>
+        <h3>বিভিন্ন প্ল্যাটফর্মের রিকভারি লিঙ্ক</h3>
+        <p class="guide-desc">নির্দিষ্ট প্ল্যাটফর্মে অ্যাকাউন্ট হ্যাক হলে সরাসরি তাদের অফিসিয়াল রিকভারি পেজে যান।</p>
+        <div class="row g-3">
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(66,103,178,0.1); border: 1px solid rgba(66,103,178,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">📘</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">Facebook</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">facebook.com/hacked</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(234,67,53,0.1); border: 1px solid rgba(234,67,53,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">📧</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">Gmail / Google</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">accounts.google.com/signin/recovery</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(64,93,230,0.1); border: 1px solid rgba(64,93,230,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">📸</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">Instagram</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">instagram.com/accounts/password/reset</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">💬</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">WhatsApp</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">সিম দিয়ে পুনরায় রেজিস্ট্রেশন করুন</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">💳</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">bKash / Nagad</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">কাস্টমার কেয়ার: ১৬২৪৭ / ১৬১৬৭</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div style="background: rgba(29,161,242,0.1); border: 1px solid rgba(29,161,242,0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🐦</div>
+              <div style="font-family: 'Rajdhani', sans-serif; font-weight: 700; margin-bottom: 0.3rem;">X (Twitter)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">twitter.com/account/begin_password_reset</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="guide-card reveal">
+        <h3><i class="bi bi-check2-all me-2" style="color:var(--accent2)"></i>ইন্টারেক্টিভ চেকলিস্ট</h3>
+        <p class="guide-desc">প্রতিটি ধাপ সম্পন্ন করার পর চেকবক্সে ক্লিক করুন। আপনার অগ্রগতি ট্র্যাক করা হবে।</p>
+        <div class="checklist-progress">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.85rem; color:var(--text-muted);">অগ্রগতি</span>
+            <span class="progress-text" id="acc-progress-text">০/৮ সম্পন্ন</span>
+          </div>
+          <div class="progress-bar-custom"><div class="progress-fill" id="acc-progress" style="width:0%"></div></div>
+        </div>
+        <div id="acc-checklist">
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">পাসওয়ার্ড পরিবর্তন করেছি (কমপক্ষে ১২ অক্ষর, আগেরটি ব্যবহার করিনি)</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">সকল ডিভাইস থেকে লগআউট করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">Two-Factor Authentication (2FA) চালু করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">রিকভারি ইমেইল ও ফোন নম্বর যাচাই করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">লগইন হিস্টরি পর্যালোচনা করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">হ্যাকারের পাঠানো ক্ষতিকর পোস্ট মুছেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">বন্ধু ও পরিবারকে সতর্ক করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'acc')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">ঘটনাটি CyberShield বা পুলিশে রিপোর্ট করেছি</span>
+          </div>
+        </div>
+        <div class="guide-complete mt-3" id="acc-complete">
+          <span class="complete-icon">🎉</span>
+          <h4>অভিনন্দন! সকল ধাপ সম্পন্ন হয়েছে।</h4>
+          <p>আপনার অ্যাকাউন্ট পুনরুদ্ধারের প্রক্রিয়া সফলভাবে শেষ হয়েছে। ভবিষ্যতে নিরাপদ থাকতে আমাদের নিরাপত্তা টিপস পড়ুন।</p>
+        </div>
+      </div>
+
+    </div><!-- /panel-account -->
+
+    <!-- ══ GUIDE PANEL 2: DEVICE RESET ══ -->
+    <div class="guide-panel" id="panel-device">
+      <div class="guide-card reveal">
+        <span class="priority-badge priority-urgent"><i class="bi bi-phone"></i> ডিভাইস রিসেট গাইড</span>
+        <h3>নিরাপদে ফ্যাক্টরি রিসেট করার সম্পূর্ণ নির্দেশিকা</h3>
+        <p class="guide-desc">
+          ডিভাইস ম্যালওয়্যার দ্বারা আক্রান্ত হলে বা গুরুতর নিরাপত্তা লঙ্ঘন হলে ফ্যাক্টরি রিসেট প্রয়োজন হতে পারে। তবে রিসেটের আগে কিছু গুরুত্বপূর্ণ পদক্ষেপ নিতে হবে।
+        </p>
+        <div class="warning-box">
+          <i class="bi bi-exclamation-octagon-fill w-icon"></i>
+          <p><strong>সতর্কতা:</strong> ফ্যাক্টরি রিসেট করলে ডিভাইসের সকল ডেটা মুছে যাবে। আগে ব্যাকআপ নিন।</p>
+        </div>
+
+        <h5 style="font-family:'Rajdhani',sans-serif; margin-bottom:1rem;">রিসেটের আগে করণীয়</h5>
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,#ff6b35,#ff4500);">১</div>
+            <div class="step-content">
+              <h6>গুরুত্বপূর্ণ ডেটা ব্যাকআপ করুন</h6>
+              <p>Google Drive, iCloud বা কম্পিউটারে সকল ছবি, কন্টাক্ট, নথিপত্র ব্যাকআপ করুন। যদি ডিভাইস ম্যালওয়্যারে আক্রান্ত থাকে, তাহলে শুধু ব্যক্তিগত ফাইল ব্যাকআপ করুন—অ্যাপ বা সেটিংস নয়।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,#ff6b35,#ff4500);">২</div>
+            <div class="step-content">
+              <h6>অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করুন</h6>
+              <p>Settings → Accounts-এ গিয়ে সকল Google, Apple বা Samsung অ্যাকাউন্ট সাইন আউট করুন। এতে "Find My Device" লক এড়ানো যাবে।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,#ff6b35,#ff4500);">৩</div>
+            <div class="step-content">
+              <h6>SIM কার্ড ও মেমরি কার্ড বের করুন</h6>
+              <p>রিসেটের আগে SIM ও SD কার্ড বের করে রাখুন। রিসেটের পর পুনরায় লাগান।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3>প্ল্যাটফর্ম অনুযায়ী রিসেট নির্দেশিকা</h3>
+        <div class="row g-3">
+          <!-- Android -->
+          <div class="col-md-6">
+            <div style="background: rgba(57,255,20,0.05); border: 1px solid rgba(57,255,20,0.2); border-radius: 12px; padding: 1.5rem;">
+              <h5 style="font-family:'Rajdhani',sans-serif; color:var(--accent2); margin-bottom:1rem;">🤖 Android ফোন</h5>
+              <ol class="step-list">
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">১</div><div class="step-text">Settings → General Management / System</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">২</div><div class="step-text">Reset → Factory Data Reset</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">৩</div><div class="step-text">Reset Device → Delete All ক্লিক করুন</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">৪</div><div class="step-text">পিন/পাসওয়ার্ড দিন এবং নিশ্চিত করুন</div></li>
+              </ol>
+            </div>
+          </div>
+          <!-- Windows -->
+          <div class="col-md-6">
+            <div style="background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.2); border-radius: 12px; padding: 1.5rem;">
+              <h5 style="font-family:'Rajdhani',sans-serif; color:var(--primary); margin-bottom:1rem;">💻 Windows কম্পিউটার</h5>
+              <ol class="step-list">
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">১</div><div class="step-text">Settings → Update & Security → Recovery</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">২</div><div class="step-text">"Reset this PC" → Get Started</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">৩</div><div class="step-text">"Remove everything" বেছে নিন</div></li>
+                <li class="step-item"><div class="step-num" style="min-width:28px;height:28px;font-size:0.8rem;">৪</div><div class="step-text">Cloud download বা Local reinstall বেছে নিন</div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Checklist -->
+      <div class="guide-card reveal">
+        <h3><i class="bi bi-check2-all me-2" style="color:var(--accent2)"></i>ডিভাইস রিকভারি চেকলিস্ট</h3>
+        <div class="checklist-progress">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.85rem; color:var(--text-muted);">অগ্রগতি</span>
+            <span class="progress-text" id="dev-progress-text">০/৭ সম্পন্ন</span>
+          </div>
+          <div class="progress-bar-custom"><div class="progress-fill" id="dev-progress" style="width:0%"></div></div>
+        </div>
+        <div id="dev-checklist">
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">গুরুত্বপূর্ণ ডেটা ব্যাকআপ সম্পন্ন করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">সকল অ্যাকাউন্ট সাইন আউট করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">SIM ও মেমরি কার্ড বের করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">ফ্যাক্টরি রিসেট সম্পন্ন করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">OS এবং সকল অ্যাপ আপডেট করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">অ্যান্টিভাইরাস ইনস্টল ও স্ক্যান করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'dev')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">নতুন শক্তিশালী পাসওয়ার্ড সেট করেছি</span>
+          </div>
+        </div>
+        <div class="guide-complete mt-3" id="dev-complete">
+          <span class="complete-icon">✅</span>
+          <h4>ডিভাইস রিকভারি সম্পন্ন!</h4>
+          <p>আপনার ডিভাইস এখন নিরাপদ। ভবিষ্যতে নিরাপদ থাকতে নিয়মিত ব্যাকআপ ও আপডেট রাখুন।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ GUIDE PANEL 3: REPORT TO AUTHORITIES ══ -->
+    <div class="guide-panel" id="panel-report">
+      <div class="guide-card reveal">
+        <span class="priority-badge priority-important"><i class="bi bi-shield-lock"></i> আইনি পদক্ষেপ</span>
+        <h3>কর্তৃপক্ষকে রিপোর্ট করার সম্পূর্ণ নির্দেশিকা</h3>
+        <p class="guide-desc">
+          সাইবার অপরাধের শিকার হলে আইনি পদক্ষেপ নেওয়া আপনার অধিকার। সঠিক কর্তৃপক্ষকে রিপোর্ট করুন এবং প্রয়োজনীয় প্রমাণ সংরক্ষণ করুন।
+        </p>
+        <div class="info-box">
+          <i class="bi bi-info-circle-fill i-icon"></i>
+          <p>রিপোর্ট করার আগে স্ক্রিনশট, ইমেইল, ট্রানজেকশন আইডি এবং অন্যান্য প্রমাণ সংরক্ষণ করুন।</p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-num-circle">১</div>
+            <div class="step-content">
+              <h6>প্রমাণ সংরক্ষণ করুন</h6>
+              <p>হ্যাকিংয়ের প্রমাণ সংরক্ষণ করুন: স্ক্রিনশট, সন্দেহজনক ইমেইল বা SMS, ট্রানজেকশন রেকর্ড, তারিখ ও সময় উল্লেখ করুন। এগুলো মামলা দায়েরের জন্য প্রয়োজন হবে।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">২</div>
+            <div class="step-content">
+              <h6>থানায় সাধারণ ডায়েরি (GD) করুন</h6>
+              <p>নিকটস্থ থানায় গিয়ে সাইবার অপরাধের বিষয়ে সাধারণ ডায়েরি করুন। GD নম্বর সংরক্ষণ করুন। যদি আর্থিক ক্ষতি হয়, তাহলে মামলা (FIR) দায়ের করুন।</p>
+              <span class="step-tip"><i class="bi bi-telephone me-1"></i> পুলিশ: ৯৯৯</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৩</div>
+            <div class="step-content">
+              <h6>সাইবার ক্রাইম ইউনিটে অভিযোগ দিন</h6>
+              <p>বাংলাদেশ পুলিশের সাইবার ক্রাইম ইউনিটে অনলাইনে বা সশরীরে অভিযোগ দিন। তারা ডিজিটাল প্রমাণ বিশ্লেষণ ও তদন্তে সক্ষম।</p>
+              <span class="step-tip"><i class="bi bi-globe me-1"></i> cybercrime.police.gov.bd</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৪</div>
+            <div class="step-content">
+              <h6>CIRT-এ রিপোর্ট করুন</h6>
+              <p>বাংলাদেশ সরকারের Computer Incident Response Team (CIRT) সাইবার ঘটনার তদন্তে সহায়তা করে।</p>
+              <span class="step-tip"><i class="bi bi-globe me-1"></i> cirt.gov.bd | ইমেইল: incident@cirt.gov.bd</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle">৫</div>
+            <div class="step-content">
+              <h6>আর্থিক প্রতারণায় ব্যাংক ও বিকাশ অবহিত করুন</h6>
+              <p>ব্যাংক অ্যাকাউন্ট বা মোবাইল ব্যাংকিং প্রতারণার ক্ষেত্রে অবিলম্বে সংশ্লিষ্ট ব্যাংক বা বিকাশ/নগদে কল করুন এবং অ্যাকাউন্ট ফ্রিজ করার অনুরোধ করুন।</p>
+              <span class="step-tip"><i class="bi bi-telephone me-1"></i> bKash: ১৬২৪৭ | Nagad: ১৬১৬৭</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="guide-card reveal">
+        <h3>গুরুত্বপূর্ণ যোগাযোগ তথ্য</h3>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div style="background: rgba(255,59,92,0.08); border: 1px solid rgba(255,59,92,0.25); border-radius: 12px; padding: 1.5rem;">
+              <h5 style="font-family:'Rajdhani',sans-serif; color:var(--danger); margin-bottom:1rem;">🚨 জরুরি নম্বর</h5>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">পুলিশ হেল্পলাইন:</strong> ৯৯৯</p>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">সাইবার হেল্পলাইন:</strong> ১৯৩০</p>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">র‍্যাব:</strong> ১০৩</p>
+              <p style="color:var(--text-muted); font-size:0.9rem;"><strong style="color:var(--text-main)">জাতীয় জরুরি সেবা:</strong> ১১২</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div style="background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.2); border-radius: 12px; padding: 1.5rem;">
+              <h5 style="font-family:'Rajdhani',sans-serif; color:var(--primary); margin-bottom:1rem;">🌐 অনলাইন রিপোর্ট পোর্টাল</h5>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">BD Cyber Crime:</strong> cybercrime.police.gov.bd</p>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">CIRT:</strong> cirt.gov.bd</p>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><strong style="color:var(--text-main)">ইমেইল:</strong> incident@cirt.gov.bd</p>
+              <p style="color:var(--text-muted); font-size:0.9rem;"><strong style="color:var(--text-main)">CyberShield:</strong> report.cybershield.bd</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Checklist -->
+      <div class="guide-card reveal">
+        <h3><i class="bi bi-check2-all me-2" style="color:var(--accent2)"></i>রিপোর্টিং চেকলিস্ট</h3>
+        <div class="checklist-progress">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.85rem; color:var(--text-muted);">অগ্রগতি</span>
+            <span class="progress-text" id="rep-progress-text">০/৬ সম্পন্ন</span>
+          </div>
+          <div class="progress-bar-custom"><div class="progress-fill" id="rep-progress" style="width:0%"></div></div>
+        </div>
+        <div id="rep-checklist">
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">স্ক্রিনশট ও প্রমাণ সংরক্ষণ করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">থানায় সাধারণ ডায়েরি (GD) করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">সাইবার ক্রাইম ইউনিটে অভিযোগ দিয়েছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">CIRT-এ অনলাইনে রিপোর্ট করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">ব্যাংক/বিকাশকে অবহিত করেছি (প্রযোজ্য হলে)</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'rep')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">মামলা নম্বর ও GD নম্বর সংরক্ষণ করেছি</span>
+          </div>
+        </div>
+        <div class="guide-complete mt-3" id="rep-complete">
+          <span class="complete-icon">⚖️</span>
+          <h4>রিপোর্টিং প্রক্রিয়া সম্পন্ন!</h4>
+          <p>আপনি সঠিক পদক্ষেপ নিয়েছেন। তদন্ত চলাকালীন সকল প্রমাণ নিরাপদ রাখুন।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ GUIDE PANEL 4: BANKING FRAUD ══ -->
+    <div class="guide-panel" id="panel-banking">
+      <div class="guide-card reveal">
+        <span class="priority-badge priority-urgent"><i class="bi bi-credit-card"></i> আর্থিক জালিয়াতি রিকভারি</span>
+        <h3>মোবাইল ব্যাংকিং ও ব্যাংক জালিয়াতি থেকে পুনরুদ্ধার</h3>
+        <p class="guide-desc">
+          আর্থিক প্রতারণার ক্ষেত্রে প্রতিটি মিনিট গুরুত্বপূর্ণ। যত দ্রুত পদক্ষেপ নেবেন, অর্থ উদ্ধারের সম্ভাবনা তত বেশি।
+        </p>
+        <div class="warning-box">
+          <i class="bi bi-lightning-fill w-icon" style="color:var(--warning)"></i>
+          <p><strong>জরুরি:</strong> প্রতারণা বুঝতে পারা মাত্রই সংশ্লিষ্ট ব্যাংক বা মোবাইল ব্যাংকিং কাস্টমার কেয়ারে কল করুন।</p>
+        </div>
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,var(--warning),#ff9600);">১</div>
+            <div class="step-content">
+              <h6>অবিলম্বে কাস্টমার কেয়ারে কল করুন</h6>
+              <p>bKash হলে: ১৬২৪৭ | Nagad: ১৬১৬৭ | রকেট: ১৬২১৬ | ব্যাংকের ক্ষেত্রে ব্যাংকের হেল্পলাইনে কল করুন এবং অ্যাকাউন্ট সাময়িক স্থগিত রাখার অনুরোধ করুন।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,var(--warning),#ff9600);">২</div>
+            <div class="step-content">
+              <h6>ট্রানজেকশনের তথ্য সংরক্ষণ করুন</h6>
+              <p>প্রতারণামূলক ট্রানজেকশনের Transaction ID, তারিখ, সময় ও পরিমাণ নোট করুন। স্ক্রিনশট নিন।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,var(--warning),#ff9600);">৩</div>
+            <div class="step-content">
+              <h6>PIN ও পাসওয়ার্ড পরিবর্তন করুন</h6>
+              <p>অ্যাপ বা USSD (*247#) দিয়ে PIN পরিবর্তন করুন। কখনো অন্যকে PIN জানাবেন না।</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num-circle" style="background:linear-gradient(135deg,var(--warning),#ff9600);">৪</div>
+            <div class="step-content">
+              <h6>বাংলাদেশ ব্যাংকে অভিযোগ করুন</h6>
+              <p>আর্থিক প্রতারণার জন্য বাংলাদেশ ব্যাংকের ফিনান্সিয়াল ইন্টেলিজেন্স ইউনিট (FIU) বা ভোক্তা সুরক্ষা বিভাগে অভিযোগ করুন।</p>
+              <span class="step-tip"><i class="bi bi-globe me-1"></i> bangladesh-bank.org</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banking Checklist -->
+      <div class="guide-card reveal">
+        <h3><i class="bi bi-check2-all me-2" style="color:var(--accent2)"></i>আর্থিক জালিয়াতি চেকলিস্ট</h3>
+        <div class="checklist-progress">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.85rem; color:var(--text-muted);">অগ্রগতি</span>
+            <span class="progress-text" id="bank-progress-text">০/৬ সম্পন্ন</span>
+          </div>
+          <div class="progress-bar-custom"><div class="progress-fill" id="bank-progress" style="width:0%"></div></div>
+        </div>
+        <div id="bank-checklist">
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">কাস্টমার কেয়ারে কল করেছি ও অ্যাকাউন্ট ব্লক করার অনুরোধ করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">ট্রানজেকশন আইডি ও স্ক্রিনশট সংরক্ষণ করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">PIN ও পাসওয়ার্ড পরিবর্তন করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">থানায় GD/FIR করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">বাংলাদেশ ব্যাংকে অভিযোগ করেছি</span>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this,'bank')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <span class="check-text">পরিবারকে ঘটনা সম্পর্কে জানিয়েছি</span>
+          </div>
+        </div>
+        <div class="guide-complete mt-3" id="bank-complete">
+          <span class="complete-icon">🏦</span>
+          <h4>আর্থিক রিকভারি পদক্ষেপ সম্পন্ন!</h4>
+          <p>সকল পদক্ষেপ সম্পন্ন হয়েছে। তদন্তের অগ্রগতির জন্য ব্যাংক ও পুলিশের সাথে যোগাযোগ বজায় রাখুন।</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-3">
+      <div class="col-md-4">
+        <div class="footer-brand"><i class="bi bi-shield-fill-check me-2"></i>CyberShield</div>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">বাংলাদেশের সাইবার নিরাপত্তা সচেতনতা প্ল্যাটফর্ম।</p>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">দ্রুত লিঙ্ক</div>
+        <a href="index.html" class="footer-link">হোম</a>
+        <a href="threats.html" class="footer-link">হুমকি তথ্য</a>
+        <a href="recovery.html" class="footer-link">রিকভারি গাইড</a>
+        <a href="report.html" class="footer-link">রিপোর্ট করুন</a>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-title">জরুরি যোগাযোগ</div>
+        <p style="color:var(--text-muted); font-size:0.9rem;"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>সাইবার হেল্পলাইন: ১৯৩০</p>
+        <p style="color:var(--text-muted); font-size:0.9rem;"><i class="bi bi-telephone me-2" style="color:var(--primary)"></i>bKash: ১৬২৪৭ | Nagad: ১৬১৬৭</p>
+      </div>
+    </div>
+    <div class="footer-bottom border-top pt-3" style="border-color:var(--border) !important;">
+      © ২০২৪ CyberShield | সকল অধিকার সংরক্ষিত
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.05 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Tab switching
+  function showGuide(name, btn) {
+    document.querySelectorAll('.guide-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.guide-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+
+  // Checklist toggle
+  function toggleCheck(el, prefix) {
+    el.classList.toggle('done');
+    updateProgress(prefix);
+  }
+
+  function updateProgress(prefix) {
+    const list = document.getElementById(prefix + '-checklist');
+    const items = list.querySelectorAll('.checklist-item');
+    const done = list.querySelectorAll('.checklist-item.done').length;
+    const total = items.length;
+    const pct = total > 0 ? (done / total * 100) : 0;
+    document.getElementById(prefix + '-progress').style.width = pct + '%';
+    document.getElementById(prefix + '-progress-text').textContent = done + '/' + total + ' সম্পন্ন';
+    const complete = document.getElementById(prefix + '-complete');
+    if (done === total && total > 0) complete.classList.add('show');
+    else complete.classList.remove('show');
+  }
+</script>
+</body>
+</html>
